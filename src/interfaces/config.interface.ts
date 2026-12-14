@@ -1,20 +1,23 @@
-import { IColor } from "./color.interface"
-import { IPreset } from "./preset.interface"
-
-export interface IFilePatterns {
-  targets: string|string[],
-  ignore: string[]
-}
+import { IColor } from './color.interface';
+import { IUtility } from './preset.interface';
+import { IFileConfig } from './files.interface';
 
 export interface IEnvConfig {
-  qol: IPreset[]
-  presets: IPreset[],
-  files: IFilePatterns,
+    global: { silent: boolean };
 
-  /** User-given classes to force the css rule creation */
-  force: string[],
+    utilities: IUtility[];
+    files: IFileConfig;
 
-  colors: IColor,
-  states: string[],
-  [key: string]: any
+    /** User-given classes to force the css rule creation */
+    force: string[];
+
+    colors: IColor;
+
+    /** Name of a built-in colour preset (e.g. "shadcn"), user `colors` are merged per key on top (null removes a key) */
+    extends?: string;
+    /** npm packages exposing a `anubis.force.json` fragment, whose classes are added to `force` */
+    packages?: string[];
+
+    states: string[];
+    [key: string]: any;
 }

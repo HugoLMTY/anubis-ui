@@ -1,6 +1,6 @@
 {
   "name": "anubis-ui",
-  "version": "1.2.15",
+  "version": "1.5.0",
   "description": "Class-based css generator",
   "main": "index.js",
   "keywords": [
@@ -16,10 +16,20 @@
   ],
   "scripts": {
     "dev": "rm -rf dist; npm run prepare; node src/manual/build.js",
-    "build": "tsc",
-    "preinstall": "npm run build",
-    "prepare": "npm run build"
+    "build": "node scripts/generate-version.js && npx tsc && npx tsc-alias && node scripts/copy-config.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui"
   },
+  "files": [
+    "dist",
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "style": "dist/_anubis.scss",
   "repository": {
     "type": "git",
@@ -33,11 +43,12 @@
   "homepage": "https://github.com/HugoLMTY/anubis-ui#readme",
   "devDependencies": {
     "@types/node": "^22.14.1",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.2"
+    "vite": "^6.3.2",
+    "vitest": "^3.2.4"
   },
   "dependencies": {
     "fast-glob": "^3.3.3",
-    "fs": "^0.0.1-security"
+    "typescript": "^5.8.3",
+    "tsc-alias": "^1.8.16"
   }
 }
