@@ -395,6 +395,47 @@ Add a `force` array to your `anubis.config.json`:
 }
 ```
 
+### Extends (colour presets)
+Instead of redefining the whole `colors` section, start from a built-in preset with the top-level `extends` field. The only preset today is `shadcn`.
+
+```json
+{
+  "extends": "shadcn",
+  "colors": {
+    "primary": { "light": "#123456", "dark": "#654321" },
+    "team-color-1": { "light": "#ff0000", "dark": "#aa0000" },
+    "chart-5": null
+  }
+}
+```
+
+- The colours become the preset's, then your `colors` section is merged **per key** on top: an entry replaces the preset entry of the same name, a new name is added, and a value of `null` removes that key.
+- With `extends` but no `colors`, the preset is used as is.
+- An unknown preset name logs a warning and behaves as if `extends` was absent (your `colors` replace the defaults, as before).
+- `extends` only concerns colours. Without `extends`, nothing changes: a `colors` section still replaces the default one entirely.
+
+The `shadcn` preset defines these 27 names, with the light/dark values of the Teardown app: `none`, `accent`, `accent-foreground`, `background`, `border`, `card`, `card-foreground`, `destructive`, `destructive-foreground`, `foreground`, `input`, `muted`, `muted-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `ring`, `secondary`, `secondary-foreground`, `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-5`, `sidebar`, `sidebar-foreground`.
+
+### Packages (classes used by dependencies)
+Anubis does not scan `node_modules`. A shared component package can declare the classes its components use in an `anubis.force.json` file at its root, and the app lists that package:
+
+```json
+{
+  "packages": ["mastok"]
+}
+```
+
+For each name, Anubis reads `<project root>/node_modules/<name>/anubis.force.json` and adds its classes (deduplicated) to the `force` list. The file is either a JSON array of class names, or an object with a `force` array:
+
+```json
+["bg-primary", "text-card-foreground", "hover:bg-secondary"]
+```
+```json
+{ "force": ["bg-primary", "text-card-foreground"] }
+```
+
+A missing package, a missing file or invalid JSON only logs a warning.
+
 ## Available Utility Classes
 
 ### Color-Based Classes

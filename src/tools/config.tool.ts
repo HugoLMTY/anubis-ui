@@ -1,5 +1,7 @@
 import { IEnvConfig } from '@interfaces/config.interface';
-import { readUserConfigFile, checkUserConfigFile, userConfig } from '@tools/fileStuff/config.file';
+import { readUserConfigFile, checkUserConfigFile, userConfig, getProjectRoot } from '@tools/fileStuff/config.file';
+import { resolveExtendedColors } from '@tools/fileStuff/extends.file';
+import { readPackagesForce } from '@tools/fileStuff/packages.file';
 import { log } from '@tools/logger';
 import { validateColors } from '@validation/color.validation';
 import fs from 'fs';
@@ -34,7 +36,12 @@ const init = () => {
   for (const file of anubisConfigFiles) {
     let configToUse = null
 
-    if (userConfig && userConfig[file]) {
+    const extendedColors = file === 'colors' ? resolveExtendedColors(userConfig) : null
+
+    if (extendedColors) {
+      log(`colors extended from preset "${userConfig.extends}".`)
+      configToUse = extendedColors
+    } else if (userConfig && userConfig[file]) {
       log(`${file} config found, overriding default.`)
       configToUse = userConfig[file]
     } else {
@@ -59,6 +66,12 @@ const init = () => {
         const forceClasses = userConfig?.['force']
         if (forceClasses?.length) {
           log(`Forcing the creation of ${forceClasses?.length} classes`)
+        }
+
+        const packageClasses = readPackagesForce(getProjectRoot(), userConfig?.['packages'])
+        if (packageClasses.length) {
+          log(`Forcing the creation of ${packageClasses.length} classes from packages`)
+          config.force = Array.from(new Set([...(config.force ?? []), ...packageClasses]))
         }
         break
     }

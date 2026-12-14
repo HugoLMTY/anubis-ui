@@ -2,10 +2,16 @@ import fs from 'fs';
 import path from 'path';
 import { log } from '@tools/logger';
 
-const userConfigPath = path.join(process.cwd(), 'anubis.config.json');
+/** Project root, defaults to process.cwd() at call time. Injectable for tests. */
+let projectRootOverride: string | null = null;
+const setProjectRoot = (root: string | null) => { projectRootOverride = root; };
+const getProjectRoot = (): string => projectRootOverride ?? process.cwd();
+
 let userConfig = null;
 
 const readUserConfigFile = () => {
+    userConfig = null;
+    const userConfigPath = path.join(getProjectRoot(), 'anubis.config.json');
     const userConfigExists = fs.existsSync(userConfigPath);
 
     if (!userConfigExists) {
@@ -30,7 +36,7 @@ const checkUserConfigFile = (configFile: string[]): void => {
     const userConfigKeys = Object.keys(userConfig);
 
     const unknownKeys = userConfigKeys?.filter(
-        key => !configFile.includes(key) && key !== 'force'
+        key => !configFile.includes(key) && key !== 'force' && key !== 'extends' && key !== 'packages'
     );
     if (!unknownKeys?.length) {
         return;
@@ -42,4 +48,4 @@ const checkUserConfigFile = (configFile: string[]): void => {
     }
 };
 
-export { userConfig, readUserConfigFile, checkUserConfigFile };
+export { userConfig, setProjectRoot, getProjectRoot, readUserConfigFile, checkUserConfigFile };

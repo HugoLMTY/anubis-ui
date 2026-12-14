@@ -22,3 +22,13 @@ for (const file of files) {
   const dest = path.join(distConfigDir, file);
   fs.copyFileSync(src, dest);
 }
+
+// Presets (e.g. presets/shadcn.colors.json)
+const srcPresetsDir = path.join(srcConfigDir, 'presets');
+if (fs.existsSync(srcPresetsDir)) {
+  const distPresetsDir = path.join(distConfigDir, 'presets');
+  fs.mkdirSync(distPresetsDir, { recursive: true });
+  for (const file of fs.readdirSync(srcPresetsDir).filter((f) => f.endsWith('.json'))) {
+    fs.copyFileSync(path.join(srcPresetsDir, file), path.join(distPresetsDir, file));
+  }
+}
