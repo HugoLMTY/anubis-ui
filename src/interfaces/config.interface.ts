@@ -12,6 +12,12 @@ export interface IEnvConfig {
     force: string[];
 
     colors: IColor;
+
+    /** Name of a built-in colour preset (e.g. "shadcn"), user `colors` are merged per key on top (null removes a key) */
+    extends?: string;
+    /** npm packages exposing a `anubis.force.json` fragment, whose classes are added to `force` */
+    packages?: string[];
+
     states: string[];
     [key: string]: any;
 }
