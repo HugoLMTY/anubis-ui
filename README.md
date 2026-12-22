@@ -674,7 +674,9 @@ See [tests/README.md](./tests/README.md) for more information.
 
 ## Contributing
 
-Issues and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+AnubisUI is a side project, and for now I keep the code in my own hands: pull requests from outside are not accepted yet.
+Issues are welcome, for a bug, a question or an idea. And feel free to fork the project: it is MIT-licensed.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) has the set-up, the commands and where things are.
 
 ## Credits
 

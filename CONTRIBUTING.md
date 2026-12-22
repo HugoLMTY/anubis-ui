@@ -1,7 +1,13 @@
 # Contributing
 
-Bug reports, documentation fixes and pull requests are welcome. AnubisUI is maintained by one person: small, focused
-pull requests are the easiest to review.
+AnubisUI is a side project, and for now I keep the code in my own hands: **pull requests from outside are not accepted
+yet**. What helps today:
+
+- an issue, for a bug, a question or an idea;
+- a fork: the project is MIT-licensed, so take it where you need it;
+- telling what you built with it.
+
+The rest of this page is for working on the code in a fork. It is also how the repository itself is worked on.
 
 ## Set up
 
@@ -15,7 +21,7 @@ npm ci
 
 `npm ci` also builds `dist/`.
 
-## Before a pull request
+## Check a change
 
 ```sh
 npm run test:run
@@ -24,8 +30,8 @@ npm run build
 
 `npm run build` compiles the TypeScript, so it is also the type check. `npm test` runs the tests in watch mode.
 
-CI does not run these tests: run them yourself. It does build the public page on pull requests that touch `src/`, `site/`
-or `package-lock.json`, so run that too:
+CI does not run these tests: run them yourself. On this repository it builds the public page when `src/`, `site/` or
+`package-lock.json` change, so run that too:
 
 ```sh
 cd site
@@ -50,7 +56,7 @@ ignored by git.
 ## Behaviour and API
 
 - The [README](README.md) describes what users can rely on: the classes, the configuration keys and the generated files.
-  A change to any of them comes with its README update in the same pull request.
+  A change to any of them comes with its README update in the same change.
 - A change of behaviour comes with a test.
 - Add a line about your change to [`CHANGELOG.md`](CHANGELOG.md), under an *Unreleased* heading at the top (create it if
   it is not there). Do not change `version` in `package.json`.
