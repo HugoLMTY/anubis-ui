@@ -12,7 +12,9 @@ body {
   --p-night-line: #2b3150;
   --p-night-text: #e9e8e2;
   --p-night-dim: #a9afc8;
-  --p-gold: #f0c04f;
+  // The primary, as it reads on the night panels, and as it reads on both halves of the light and dark split.
+  --p-brand: #c98cef;
+  --p-brand-deep: #9242c4;
 
   margin: 0;
   background: var(--background);
@@ -220,7 +222,7 @@ body.body--dark {
 
   span {
     display: none;
-    color: var(--p-gold);
+    color: var(--p-brand);
   }
   span.in {
     display: inline;
@@ -232,7 +234,7 @@ body.body--dark {
   width: 2px;
   height: 1.1em;
   margin-left: -6px;
-  background: var(--p-gold);
+  background: var(--p-brand);
   vertical-align: -0.2em;
 }
 .p-rule {
@@ -242,7 +244,7 @@ body.body--dark {
   overflow-wrap: anywhere;
 
   &__name {
-    color: var(--p-gold);
+    color: var(--p-brand);
   }
   &__key {
     color: #9cc6ff;
@@ -366,7 +368,7 @@ body.body--dark {
   border: 1px solid var(--p-night-line);
   border-radius: 18px;
   background: var(--p-night);
-  color: var(--p-gold);
+  color: var(--p-brand);
   font: 16px/1.6 var(--s-mono);
   resize: vertical;
   field-sizing: content;
@@ -498,7 +500,7 @@ body.body--dark {
     bottom: 0;
     left: -2px;
     width: 4px;
-    background: var(--p-gold);
+    background: var(--p-brand-deep);
     content: '';
   }
   svg {
@@ -506,8 +508,8 @@ body.body--dark {
     box-sizing: content-box;
     padding: 10px;
     border-radius: 50%;
-    background: var(--p-gold);
-    color: #14182b;
+    background: var(--p-brand-deep);
+    color: #ffffff;
   }
 }
 .p-side {
