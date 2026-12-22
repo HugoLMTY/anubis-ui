@@ -1,7 +1,7 @@
 <!-- Classes that set how a thing behaves. `smooth` and `position` come with Anubis; the others are declared in `anubis.config.json`. -->
 <template>
   <section ref="root" class="p-families">
-    <h2>{{ say('Pas seulement le style.', 'Not only the looks.') }}</h2>
+    <h2>{{ say('Il manque un petit rebond', 'It’s missing a little bounce') }}</h2>
     <p class="p-lead">{{ say(
       'Le rythme d’une animation, le curseur, ce qui défile ou se superpose : une classe règle aussi le comportement.',
       'The pace of an animation, the cursor, what scrolls or sits on top: a class sets the behaviour too.',
