@@ -13,6 +13,7 @@
       <Levels />
       <Themes />
       <Families />
+      <Behaviours />
       <Start />
 
       <section class="p-end">
@@ -44,6 +45,7 @@ import { say } from './shell/i18n'
 import { paused, still } from './shell/motion'
 import { locale, setLocale, setTheme, theme } from './shell/prefs'
 import Mark from './shell/Mark.vue'
+import Behaviours from './sections/Behaviours.vue'
 import Families from './sections/Families.vue'
 import Hero from './sections/Hero.vue'
 import Levels from './sections/Levels.vue'

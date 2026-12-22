@@ -3,8 +3,8 @@
   <section id="play" class="p-play" tabindex="-1">
     <h2>{{ say('À vous. Changez une classe.', 'Your turn. Change a class.') }}</h2>
     <p class="p-lead">{{ say(
-      'C’est le vrai moteur d’AnubisUI qui tourne ici, avec sa configuration de départ.',
-      'This is the real AnubisUI engine, running here with its default configuration.',
+      'C’est le vrai moteur d’AnubisUI qui tourne ici, avec ses couleurs de départ.',
+      'This is the real AnubisUI engine, running here with its default colours.',
     ) }}</p>
 
     <div class="p-bench">
@@ -21,7 +21,7 @@
         <div v-for="g in CHIPS" :key="g.label.en" class="p-chips">
           <span>{{ tr(g.label) }}</span>
           <div role="group" :aria-label="tr(g.label)">
-            <button v-for="c in g.classes" :key="c" type="button" :aria-pressed="names.includes(c)" @click="toggle(c, g.classes)">{{ c }}</button>
+            <button v-for="c in g.classes" :key="c" type="button" :aria-pressed="names.includes(c)" @click="toggle(c)">{{ c }}</button>
           </div>
         </div>
       </div>
@@ -65,8 +65,10 @@ const CHIPS: { label: Text; classes: string[] }[] = [
   { label: { fr: 'Fond', en: 'Background' }, classes: ['bg-primary-lower', 'bg-success-lower', 'bg-warning-lower', 'bg-danger-lower', 'bg-primary-20'] },
   { label: { fr: 'Arrondis', en: 'Corners' }, classes: ['rounded-square', 'rounded-sm', 'rounded-lg', 'rounded-xl', 'rounded-very'] },
   { label: { fr: 'Contour', en: 'Border' }, classes: ['border-primary-thinest', 'border-danger-thin', 'inner-border-warning-thick'] },
-  { label: { fr: 'Ombre', en: 'Shadow' }, classes: ['shadow-neutral-dense', 'shadow-primary-wide', 'shadow-danger-widest'] },
+  { label: { fr: 'Ombre', en: 'Shadow' }, classes: ['shadow-none', 'shadow-neutral-dense', 'shadow-primary-wide', 'shadow-danger-widest'] },
   { label: { fr: 'Texte', en: 'Text' }, classes: ['size-sm', 'size-2xl', 'size-4xl'] },
+  { label: { fr: 'Mouvement', en: 'Motion' }, classes: ['smooth-slowest', 'delay-slower', 'ease-spring'] },
+  { label: { fr: 'Curseur', en: 'Cursor' }, classes: ['cursor-grab', 'cursor-help', 'cursor-blocked'] },
   { label: { fr: 'Au survol', en: 'On hover' }, classes: ['hover:bg-danger-lower', 'hover:rounded-very', 'hover:shadow-accent-widest'] },
 ]
 
@@ -85,10 +87,11 @@ function pick(thing: Thing) {
   text.value = thing.classes
 }
 /** Takes the place of the class that does the same thing: two backgrounds would fight. */
-function toggle(name: string, group: string[]) {
-  const head = (c: string) => c.replace(/-.*$/, '')
+function toggle(name: string) {
+  // An inner border is drawn as a shadow: the two share one place.
+  const head = (c: string) => c.replace('inner-border', 'shadow').replace(/-.*$/, '')
   const on = names.value.includes(name)
-  const kept = names.value.filter((c) => c !== name && (name.includes(':') ? head(c) !== head(name) : !group.includes(c) && head(c) !== head(name)))
+  const kept = names.value.filter((c) => c !== name && head(c) !== head(name))
   text.value = [...kept, ...(on ? [] : [name])].join(' ')
 }
 watch(theme, (value) => (dark.value = value === 'dark'))

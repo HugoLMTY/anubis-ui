@@ -21,7 +21,7 @@ export function useSteps(root: Ref<HTMLElement | undefined>, count: number, rest
   })
   watch(still, (value) => value && (step.value = rest))
   onMounted(() => {
-    observer = new IntersectionObserver(([entry]) => (visible.value = entry!.isIntersecting), { threshold: 0.25 })
+    observer = new IntersectionObserver(([entry]) => (visible.value = entry!.isIntersecting), { threshold: 0.1 })
     observer.observe(root.value!)
   })
   onBeforeUnmount(() => {
