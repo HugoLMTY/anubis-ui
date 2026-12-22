@@ -1,7 +1,7 @@
 # AnubisUI
 > powered by [__Improba__](https://improba.fr/)
 
-**[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes.
+**[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes. · [Compared to Tailwind and UnoCSS](docs/compare.md) · [Starter on StackBlitz](https://stackblitz.com/github/HugoLMTY/anubis-ui/tree/main/examples/starter)
 
 AnubisUI (Autonomous Nominative Utility Based Intuitive Styler) is a Vite plugin that provides dynamic CSS class generation based on configuration files. It automatically generates CSS rules by scanning your source files and mapping utility classes to their corresponding styles.
 

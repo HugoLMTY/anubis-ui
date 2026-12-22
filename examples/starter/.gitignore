@@ -1,0 +1,6 @@
+node_modules
+dist
+# written by the plugin
+src/css
+# the repository root ignores this name; the starter's one is a source file
+!anubis.config.json
