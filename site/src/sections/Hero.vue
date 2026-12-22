@@ -1,6 +1,6 @@
 <!-- A class is typed, its rule appears, the card takes it. Every rule comes from the real engine. -->
 <template>
-  <section ref="root" class="p-hero">
+  <section ref="root" class="p-hero g-dots g-fade-down">
     <div class="p-hero__text">
       <h1><span>{{ say('Encore un fichier', 'Yet another') }}</span> <span>{{ say('CSS à ouvrir ?', 'CSS file to open?') }}</span></h1>
       <p>{{ say(

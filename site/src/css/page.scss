@@ -308,6 +308,15 @@ body.body--dark {
   }
 }
 
+// ---- grounds (ground.scss): the hero and the end run edge to edge, the hero from the very top, behind the header.
+.p-hero.g-dots::before,
+.p-end.g-dots::before {
+  inset: 0 calc(50% - 50vw);
+}
+.p-hero.g-dots::before {
+  top: -64px;
+}
+
 // ---- playground
 .p-bench {
   display: grid;
@@ -384,6 +393,8 @@ body.body--dark {
   border-radius: 24px;
   background: var(--neutral-lowest);
   transition: background-color 0.5s ease;
+  // The stage has its own theme, so its grid takes its own text colour.
+  --g-ink: var(--neutral-highest);
 
   .p-round {
     position: absolute;
