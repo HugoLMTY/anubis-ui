@@ -1,0 +1,50 @@
+name: "Bug report"
+description: "Something does not work as documented."
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: "anubis-ui version"
+      placeholder: "1.5.0"
+    validations:
+      required: true
+
+  - type: input
+    id: vite
+    attributes:
+      label: "Vite version"
+      placeholder: "6.3.2"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Node, operating system and framework"
+      placeholder: "Node 24, macOS, Quasar 2"
+
+  - type: textarea
+    id: config
+    attributes:
+      label: "Configuration excerpt"
+      description: "The relevant part of anubis.config.json and of your Vite (or Quasar) config."
+      render: js
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Minimal reproduction"
+      description: "The class you wrote, the file it is in and the steps, or a link to a small repository."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect, and what happened?"
+      description: "Include the CSS found in src/css/_anubis.scss and any [ANUBIS] log lines (to see them, add \"global\": { \"silent\": false } to anubis.config.json)."
+    validations:
+      required: true

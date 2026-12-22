@@ -5,16 +5,30 @@ import { log } from '@tools/logger';
 /** dist/config/presets when built (copied by scripts/copy-config.js) */
 const defaultPresetsDir = path.join(__dirname, '..', '..', 'config', 'presets');
 
+/** Names of the presets found in the presets folder, sorted */
+const listColorPresets = (presetsDir: string): string[] => {
+    if (!fs.existsSync(presetsDir)) {
+        return [];
+    }
+    return fs.readdirSync(presetsDir)
+        .filter((file) => file.endsWith('.colors.json'))
+        .map((file) => file.slice(0, -'.colors.json'.length))
+        .sort();
+};
+
+const warnUnknownPreset = (name: string, presetsDir: string): null => {
+    log(`Unknown preset "${name}" in "extends", ignoring. Available presets: ${listColorPresets(presetsDir).join(', ')}.`);
+    return null;
+};
+
 /** Load the colours of a preset, or null (with a warning) if unknown / unreadable */
 const loadColorPreset = (name: string, presetsDir: string = defaultPresetsDir): Record<string, any> | null => {
     if (typeof name !== 'string' || !/^[\w-]+$/.test(name)) {
-        log(`Unknown preset "${name}" in "extends", ignoring.`);
-        return null;
+        return warnUnknownPreset(name, presetsDir);
     }
     const filePath = path.join(presetsDir, `${name}.colors.json`);
     if (!fs.existsSync(filePath)) {
-        log(`Unknown preset "${name}" in "extends", ignoring.`);
-        return null;
+        return warnUnknownPreset(name, presetsDir);
     }
     try {
         return JSON.parse(fs.readFileSync(filePath, { encoding: 'utf-8' }));
