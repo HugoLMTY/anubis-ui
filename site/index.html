@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Write the class, the style follows. A Vite plugin that writes the CSS of your classes, with your colours in light and dark." />
+    <meta name="color-scheme" content="light dark" />
+    <title>AnubisUI</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body class="body--light">
+    <script>
+      // Before the first paint, so a dark page never flashes white.
+      try {
+        var theme = localStorage.getItem('anubis-site.theme')
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.body.className = 'body--' + theme
+      } catch (e) {}
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

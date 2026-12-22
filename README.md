@@ -1,6 +1,8 @@
 # AnubisUI
 > powered by [__Improba__](https://improba.fr/)
 
+**[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes.
+
 AnubisUI (Autonomous Nominative Utility Based Intuitive Styler) is a Vite plugin that provides dynamic CSS class generation based on configuration files. It automatically generates CSS rules by scanning your source files and mapping utility classes to their corresponding styles.
 
 ## 🚀 Quick Start
@@ -103,14 +105,14 @@ AnubisUI automatically generates the CSS classes you need, simply by using them 
 
 2. In the config file, add the package in the plugin section
 ```js
+import anubis from 'anubis-ui'
+
 vitePlugins: [
-  [
-    anubisUI(),
-    ...
-  ]
+  anubis.plugin,
+  ...
 ]
 ```
-<sup>quasar.config.js</sup>
+<sup>quasar.config.js (`plugins: [anubis.plugin, vue()]` in a vite.config.js)</sup>
 
 3. Still in the config file, add the generated file to the css usage (rules are generated in `src/css/_anubis.scss`, file is auto-created)
 ```js
