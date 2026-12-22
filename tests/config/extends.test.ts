@@ -5,9 +5,11 @@ import path from 'path';
 import { init, config } from '@tools/config.tool';
 import { setProjectRoot } from '@tools/fileStuff/config.file';
 
-const shadcn = JSON.parse(
-    fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'config', 'presets', 'shadcn.colors.json'), 'utf-8')
+const readPreset = (name: string) => JSON.parse(
+    fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'config', 'presets', `${name}.colors.json`), 'utf-8')
 );
+const shadcn = readPreset('shadcn');
+const anubis = readPreset('anubis');
 const defaultColors = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'config', 'colors.config.json'), 'utf-8')
 );
@@ -33,44 +35,67 @@ afterEach(() => {
     fs.rmSync(root, { recursive: true, force: true });
 });
 
-describe('extends', () => {
-    it('has the 27 shadcn names', () => {
-        expect(Object.keys(shadcn)).toHaveLength(27);
-        expect(shadcn.none).toEqual({ light: 'transparent', dark: 'transparent' });
+describe.each([
+    ['shadcn', shadcn],
+    ['anubis', anubis],
+])('extends "%s"', (name, preset) => {
+    it('has the 27 names', () => {
+        expect(Object.keys(preset)).toHaveLength(27);
+        expect(preset.none).toEqual({ light: 'transparent', dark: 'transparent' });
     });
 
     it('uses the preset alone without colors', () => {
-        writeConfig({ extends: 'shadcn' });
-        expect(init().colors).toEqual(shadcn);
+        writeConfig({ extends: name });
+        expect(init().colors).toEqual(preset);
     });
 
     it('lets an app entry replace the preset entry', () => {
-        writeConfig({ extends: 'shadcn', colors: { primary: { light: '#111111', dark: '#222222' } } });
+        writeConfig({ extends: name, colors: { primary: { light: '#111111', dark: '#222222' } } });
         const { colors } = init();
         expect(colors.primary).toEqual({ light: '#111111', dark: '#222222' });
-        expect(colors.card).toEqual(shadcn.card);
+        expect(colors.card).toEqual(preset.card);
         expect(Object.keys(colors)).toHaveLength(27);
     });
 
     it('adds new keys', () => {
-        writeConfig({ extends: 'shadcn', colors: { 'team-color-1': { light: '#ff0000', dark: '#aa0000' } } });
+        writeConfig({ extends: name, colors: { 'team-color-1': { light: '#ff0000', dark: '#aa0000' } } });
         const { colors } = init();
         expect(colors['team-color-1']).toEqual({ light: '#ff0000', dark: '#aa0000' });
         expect(Object.keys(colors)).toHaveLength(28);
     });
 
     it('removes a key set to null', () => {
-        writeConfig({ extends: 'shadcn', colors: { 'chart-5': null } });
+        writeConfig({ extends: name, colors: { 'chart-5': null } });
         const { colors } = init();
         expect('chart-5' in colors).toBe(false);
         expect(Object.keys(colors)).toHaveLength(26);
     });
 
+    it('does not report extends/packages as unknown keys', () => {
+        writeConfig({ extends: name, packages: [] });
+        init();
+        expect((console.log as any).mock.calls.flat().join('\n')).not.toContain('unknown config keys');
+    });
+});
+
+describe('presets', () => {
+    it('define the same names in the same order', () => {
+        expect(Object.keys(anubis)).toEqual(Object.keys(shadcn));
+    });
+
+    it('leaves the shadcn yellow as it was', () => {
+        expect(shadcn.primary).toEqual({ light: '#F5FB5F', dark: '#E9F149' });
+        expect(shadcn['chart-1']).toEqual({ light: '#F5FB5F', dark: '#E9F149' });
+    });
+});
+
+describe('extends fallbacks', () => {
     it('warns on unknown preset and keeps 1.4.4 behaviour', () => {
         const user = { a: { light: '#ffffff', dark: '#000000' } };
         writeConfig({ extends: 'nope', colors: user });
         expect(init().colors).toEqual(user);
         expect((console.log as any).mock.calls.flat().join('\n')).toContain('Unknown preset "nope"');
+        expect((console.log as any).mock.calls.flat().join('\n')).toContain('Available presets: anubis, shadcn.');
     });
 
     it('unknown preset without colors falls back to default colours', () => {
@@ -86,12 +111,6 @@ describe('extends', () => {
 
     it('without any user config, defaults are used', () => {
         expect(init().colors).toEqual(defaultColors);
-    });
-
-    it('does not report extends/packages as unknown keys', () => {
-        writeConfig({ extends: 'shadcn', packages: [] });
-        init();
-        expect((console.log as any).mock.calls.flat().join('\n')).not.toContain('unknown config keys');
     });
 });
 
