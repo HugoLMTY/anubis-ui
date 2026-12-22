@@ -1,6 +1,6 @@
 # The public page
 
-Put online from `main` by `.github/workflows/site.yml`: https://hugolmty.github.io/anubis-ui/
+Put online from `main` by `.github/workflows/site.yml`: https://anubis-ui.gesture-os.com/
 
 ```sh
 npm ci            # at the root of the repository: its install builds the plugin the page uses
