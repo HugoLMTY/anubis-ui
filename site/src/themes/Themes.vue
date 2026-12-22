@@ -1,7 +1,7 @@
 <!-- One small application, two dozen themes, and a few settings to make another. -->
 <template>
   <section id="themes" ref="root" class="p-themes" tabindex="-1">
-    <h2>{{ fr ? 'Un fichier, mille allures.' : 'One file, a thousand looks.' }}</h2>
+    <h2>{{ fr ? 'Le client préfère finalement le vert' : 'The client now prefers green' }}</h2>
     <p>{{ fr
       ? 'Un musée, une école et une salle de sport n’ont pas le même visage. Ici, seules les valeurs changent : les classes, elles, restent les mêmes. Choisissez un thème, et toute cette page le prend.'
       : 'A museum, a school and a gym do not look alike. Here only the values change: the classes stay the same. Choose a theme, and this whole page takes it.' }}</p>
