@@ -1,6 +1,6 @@
 <template>
   <section id="start" class="p-start" tabindex="-1">
-    <h2>{{ say('Trois étapes pour commencer.', 'Three steps to start.') }}</h2>
+    <h2>{{ say('Bon, on l’installe ?', 'Right, shall we install it?') }}</h2>
     <p class="p-lead">{{ say('AnubisUI est un plugin Vite. Il va avec Vue, et il sait aussi régler les variables de Quasar.', 'AnubisUI is a Vite plugin. It goes with Vue, and can also set Quasar’s variables.') }}</p>
 
     <ol class="p-steps">
