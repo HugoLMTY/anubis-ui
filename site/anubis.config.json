@@ -1,0 +1,37 @@
+{
+  "extends": "shadcn",
+  "files": {
+    "targets": [
+      "src/**/*.vue"
+    ],
+    "ignore": []
+  },
+  "colors": {
+    "background": { "light": "#fbf7ee", "dark": "#0b0e1b" },
+    "foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "card": { "light": "#fdfcf8", "dark": "#181b28" },
+    "card-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "popover": { "light": "#fdfcf8", "dark": "#181b28" },
+    "popover-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "primary": { "light": "#e0a92e", "dark": "#e0a92e" },
+    "primary-foreground": { "light": "#0c0e19", "dark": "#0c0e19" },
+    "secondary": { "light": "#edeae2", "dark": "#262934" },
+    "secondary-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "muted": { "light": "#edeae2", "dark": "#262934" },
+    "muted-foreground": { "light": "#646670", "dark": "#98999e" },
+    "accent": { "light": "#f7ecd3", "dark": "#3e3320" },
+    "accent-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "destructive": { "light": "#c62f2f", "dark": "#f1565c" },
+    "destructive-foreground": { "light": "#ffffff", "dark": "#1a0506" },
+    "border": { "light": "#dbd8d3", "dark": "#383b45" },
+    "input": { "light": "#d2cfcb", "dark": "#41444e" },
+    "ring": { "light": "#9f9fa1", "dark": "#666870" },
+    "chart-1": { "light": "#e0a92e", "dark": "#e0a92e" },
+    "chart-2": { "light": "#2450a8", "dark": "#4f7dd9" },
+    "chart-3": { "light": "#1c9c8c", "dark": "#1c9c8c" },
+    "chart-4": { "light": "#827d6b", "dark": "#989384" },
+    "chart-5": { "light": "#20769a", "dark": "#368db3" },
+    "sidebar": { "light": "#f4f0e8", "dark": "#161926" },
+    "sidebar-foreground": { "light": "#161a2e", "dark": "#eeeeef" }
+  }
+}
