@@ -1,7 +1,7 @@
 <!-- What a class can set. The samples use the classes for real: the plugin finds them in this file. -->
 <template>
   <section class="p-families">
-    <h2>{{ say('Tout se lit dans le nom.', 'It is all in the name.') }}</h2>
+    <h2>{{ say('C’était quoi déjà, ce 12px ?', 'What was that 12px again?') }}</h2>
     <p class="p-lead">{{ say('Ces exemples sont écrits avec les classes que vous voyez.', 'These samples are written with the very classes you see.') }}</p>
 
     <div class="p-grid">

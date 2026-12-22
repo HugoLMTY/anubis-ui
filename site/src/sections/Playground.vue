@@ -1,10 +1,10 @@
 <!-- The real engine, in the page: what is typed here goes through the same code as in an app. -->
 <template>
   <section id="play" class="p-play" tabindex="-1">
-    <h2>{{ say('À vous. Changez une classe.', 'Your turn. Change a class.') }}</h2>
+    <h2>{{ say('Et si on l’arrondissait un peu ?', 'Maybe a bit rounder?') }}</h2>
     <p class="p-lead">{{ say(
-      'C’est le vrai moteur d’AnubisUI qui tourne ici, avec ses couleurs de départ.',
-      'This is the real AnubisUI engine, running here with its default colours.',
+      'Changez une classe et regardez. C’est le vrai moteur d’AnubisUI qui tourne ici, avec ses couleurs de départ.',
+      'Change a class and look. This is the real AnubisUI engine, running here with its default colours.',
     ) }}</p>
 
     <div class="p-bench">
@@ -28,7 +28,7 @@
 
       <div class="p-bench__see">
         <component :is="'style'">{{ sheet }}</component>
-        <div class="p-stage" :class="dark ? 'a-dark' : 'a-light'">
+        <div class="p-stage g-lines" :class="dark ? 'a-dark' : 'a-light'">
           <button v-if="object.id === 'button'" type="button" class="p-thing p-thing--button" :class="names">{{ say('Réserver', 'Book') }}</button>
           <article v-else-if="object.id === 'card'" class="p-thing p-thing--card" :class="names"><b>{{ say('Refuge du col', 'Pass hut') }}</b><br />{{ say('Douze lits, une soupe et la vue.', 'Twelve beds, a soup and the view.') }}</article>
           <span v-else class="p-thing p-thing--badge" :class="names">{{ say('Nouveau', 'New') }}</span>

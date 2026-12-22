@@ -1,8 +1,8 @@
 <!-- A class is typed, its rule appears, the card takes it. Every rule comes from the real engine. -->
 <template>
-  <section ref="root" class="p-hero">
+  <section ref="root" class="p-hero g-dots g-fade-down">
     <div class="p-hero__text">
-      <h1><span>{{ say('Écrivez la classe.', 'Write the class.') }}</span> <span>{{ say('Le style suit.', 'The style follows.') }}</span></h1>
+      <h1><span>{{ say('Encore un fichier', 'Yet another') }}</span> <span>{{ say('CSS à ouvrir ?', 'CSS file to open?') }}</span></h1>
       <p>{{ say(
         'AnubisUI lit vos composants et écrit le CSS de leurs classes à votre place. Vos couleurs tiennent dans un fichier, en clair et en sombre.',
         'AnubisUI reads your components and writes the CSS of their classes for you. Your colours live in one file, light and dark.',
