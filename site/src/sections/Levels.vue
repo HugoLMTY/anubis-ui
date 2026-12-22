@@ -1,7 +1,7 @@
 <!-- The default colours: six families, seven levels, and the same classes on both sides of the line. -->
 <template>
   <section class="p-levels">
-    <h2>{{ say('Une classe, deux visages.', 'One class, two faces.') }}</h2>
+    <h2>{{ say('Et le soir, on y voit encore ?', 'Still readable at night?') }}</h2>
     <p class="p-lead">{{ say(
       'Chaque couleur va du plus discret au plus fort. En sombre, l’échelle se retourne : le texte reste lisible sans changer une seule classe.',
       'Each colour goes from the quietest to the strongest. In the dark the scale turns over: text stays readable without changing a single class.',
