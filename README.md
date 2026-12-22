@@ -398,11 +398,16 @@ Add a `force` array to your `anubis.config.json`:
 ```
 
 ### Extends (colour presets)
-Instead of redefining the whole `colors` section, start from a built-in preset with the top-level `extends` field. The only preset today is `shadcn`.
+Instead of redefining the whole `colors` section, start from a built-in preset with the top-level `extends` field. There are two presets:
+
+- **`anubis`**: AnubisUI's own look, a warm violet `primary` on a cream (light) / navy (dark) ground.
+- **`shadcn`**: the values of the Teardown app, with a yellow `primary`.
+
+Pick `anubis` for a new project, and `shadcn` if your project should match the Teardown app.
 
 ```json
 {
-  "extends": "shadcn",
+  "extends": "anubis",
   "colors": {
     "primary": { "light": "#123456", "dark": "#654321" },
     "team-color-1": { "light": "#ff0000", "dark": "#aa0000" },
@@ -416,7 +421,7 @@ Instead of redefining the whole `colors` section, start from a built-in preset w
 - An unknown preset name logs a warning and behaves as if `extends` was absent (your `colors` replace the defaults, as before).
 - `extends` only concerns colours. Without `extends`, nothing changes: a `colors` section still replaces the default one entirely.
 
-The `shadcn` preset defines these 27 names, with the light/dark values of the Teardown app: `none`, `accent`, `accent-foreground`, `background`, `border`, `card`, `card-foreground`, `destructive`, `destructive-foreground`, `foreground`, `input`, `muted`, `muted-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `ring`, `secondary`, `secondary-foreground`, `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-5`, `sidebar`, `sidebar-foreground`.
+Both presets define the same 27 names, each with a light and a dark value: `none`, `accent`, `accent-foreground`, `background`, `border`, `card`, `card-foreground`, `destructive`, `destructive-foreground`, `foreground`, `input`, `muted`, `muted-foreground`, `popover`, `popover-foreground`, `primary`, `primary-foreground`, `ring`, `secondary`, `secondary-foreground`, `chart-1`, `chart-2`, `chart-3`, `chart-4`, `chart-5`, `sidebar`, `sidebar-foreground`.
 
 ### Packages (classes used by dependencies)
 Anubis does not scan `node_modules`. A shared component package can declare the classes its components use in an `anubis.force.json` file at its root, and the app lists that package:
