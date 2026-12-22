@@ -40,7 +40,7 @@
   "bugs": {
     "url": "https://github.com/HugoLMTY/anubis-ui/issues"
   },
-  "homepage": "https://hugolmty.github.io/anubis-ui/",
+  "homepage": "https://anubis-ui.gesture-os.com/",
   "devDependencies": {
     "@types/node": "^22.14.1",
     "vite": "^6.3.2",
