@@ -23,7 +23,7 @@
           <a class="p-cta p-cta--quiet" href="https://www.npmjs.com/package/anubis-ui" target="_blank" rel="noopener">npm</a>
         </div>
         <p>{{ say('Sous licence MIT, avec le soutien d’', 'MIT licence, with the support of ') }}<a href="https://improba.fr/" target="_blank" rel="noopener">Improba</a>.
-          {{ say('AnubisUI donne leurs couleurs aux composants', 'AnubisUI gives their colours to the components of') }} <a href="https://hugolmty.github.io/mastok/" target="_blank" rel="noopener">mastok</a>{{ say(', à voir en mouvement sur la page de', ', to see in motion on the page of') }} <a href="https://hugolmty.github.io/gesture-os/" target="_blank" rel="noopener">GestureOS</a>.</p>
+          {{ say('AnubisUI donne leurs couleurs aux composants', 'AnubisUI gives their colours to the components of') }} <a href="https://mastok.gesture-os.com/" target="_blank" rel="noopener">mastok</a>{{ say(', à voir en mouvement sur la page de', ', to see in motion on the page of') }} <a href="https://gesture-os.com/" target="_blank" rel="noopener">GestureOS</a>.</p>
       </section>
     </main>
 

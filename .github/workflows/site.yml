@@ -1,5 +1,5 @@
 # Builds the public page (site/) on every pull request that touches it, and puts it on GitHub Pages from main:
-# https://hugolmty.github.io/anubis-ui/
+# https://anubis-ui.gesture-os.com/
 # Needs Settings > Pages > Source: "GitHub Actions". Nothing is put online while the repository is private (Pages needs a
 # public one on a free plan): once it is public, run it by hand from the Actions tab.
 name: Site
