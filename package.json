@@ -1,18 +1,18 @@
 {
   "name": "anubis-ui",
   "version": "1.5.0",
-  "description": "Class-based css generator",
+  "description": "Write the class, the CSS follows. A Vite plugin that generates utility CSS from the class names in your code, with light and dark themes.",
   "main": "index.js",
   "keywords": [
-    "anubis",
-    "anubisUI",
+    "vite-plugin",
     "css",
+    "utility-css",
+    "theming",
+    "dark-mode",
+    "design-tokens",
     "scss",
-    "style",
-    "plugin",
-    "vite",
-    "quasar",
-    "vue"
+    "vue",
+    "quasar"
   ],
   "scripts": {
     "dev": "rm -rf dist; npm run prepare; node src/manual/build.js",
@@ -40,7 +40,7 @@
   "bugs": {
     "url": "https://github.com/HugoLMTY/anubis-ui/issues"
   },
-  "homepage": "https://github.com/HugoLMTY/anubis-ui#readme",
+  "homepage": "https://hugolmty.github.io/anubis-ui/",
   "devDependencies": {
     "@types/node": "^22.14.1",
     "vite": "^6.3.2",

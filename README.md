@@ -672,6 +672,10 @@ npm run test:ui
 
 See [tests/README.md](./tests/README.md) for more information.
 
+## Contributing
+
+Issues and pull requests are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Credits
 
 This project was made possible thanks to the support and resources provided by [__Improba__](https://improba.fr/).
