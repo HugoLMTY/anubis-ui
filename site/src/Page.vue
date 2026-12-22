@@ -16,7 +16,7 @@
       <Behaviours />
       <Start />
 
-      <section class="p-end">
+      <section class="p-end g-dots g-fade-up">
         <h2>{{ say('Et vous, quelle couleur ?', 'So, which colour?') }}</h2>
         <div class="p-actions">
           <a class="p-cta" href="https://github.com/HugoLMTY/anubis-ui" target="_blank" rel="noopener">GitHub</a>

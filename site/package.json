@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "vue-tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "og": "node og/make.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.0.0",

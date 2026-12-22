@@ -28,7 +28,7 @@
 
       <div class="p-bench__see">
         <component :is="'style'">{{ sheet }}</component>
-        <div class="p-stage" :class="dark ? 'a-dark' : 'a-light'">
+        <div class="p-stage g-lines" :class="dark ? 'a-dark' : 'a-light'">
           <button v-if="object.id === 'button'" type="button" class="p-thing p-thing--button" :class="names">{{ say('Réserver', 'Book') }}</button>
           <article v-else-if="object.id === 'card'" class="p-thing p-thing--card" :class="names"><b>{{ say('Refuge du col', 'Pass hut') }}</b><br />{{ say('Douze lits, une soupe et la vue.', 'Twelve beds, a soup and the view.') }}</article>
           <span v-else class="p-thing p-thing--badge" :class="names">{{ say('Nouveau', 'New') }}</span>
