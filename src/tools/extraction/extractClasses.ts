@@ -5,6 +5,7 @@ import { mapColorsIntoMixinDeclaration, mapColorsIntoTokens } from '@tools/mappi
 
 import fs from 'fs';
 import { getHeader, comments } from '../output/css.output';
+import { cornersCss } from '../output/corners.output';
 import { log } from '../logger';
 
 // Cache for regex compilation
@@ -24,7 +25,9 @@ export const init = async () => {
 		const variations = skipVariations ? '' : handleVariations(variationsFromRules)
 		const wrappedRules = rules ? `${comments.rules}\n${rules}` : '';
 
-		const fileContent = `${getHeader()}\n${colors}\n\n${variations}\n\n${wrappedRules}`;
+		const corners = cornersCss(config.global?.corners, config.utilities);
+
+		const fileContent = `${getHeader()}\n${colors}\n\n${variations}\n\n${wrappedRules}${corners ? `\n\n${corners}` : ''}`;
 		const file = writeFile(outputFile, fileContent);
 		return file;
 };

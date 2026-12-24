@@ -1,3 +1,4 @@
+import { cornersCss } from '@engine/corners'
 import { mapClassesIntoRules } from '@engine/rules'
 import { config } from './config'
 
@@ -17,6 +18,19 @@ export function run(classes: string): Result[] {
   const names = [...new Set(classes.split(/\s+/).filter(Boolean))]
   return names.map((name) => ({ name, rule: /^[\w:-]+$/.test(name) ? mapClassesIntoRules([name]).rules : '' }))
 }
+
+/** What `"corners": "squircle"` adds to the stylesheet, whole. */
+export const CORNERS = cornersCss('squircle', config.utilities)
+/** Its lines that are about these classes, with the one that gives every element the shape: one rule a line, as `run` gives them. */
+export function cornerRules(names: string[]): string[] {
+  const own = CORNERS.split('\n')
+    .map((line) => line.trim())
+    .filter((line) => names.some((name) => line.startsWith(`.${name} { `)))
+  const round = names.filter((name) => new RegExp(`\\.${name}[,\\s]`).test(CORNERS.slice(CORNERS.lastIndexOf('corner-shape: squircle'), CORNERS.lastIndexOf('corner-shape: round'))))
+  return ['* { corner-shape: squircle; }', ...round.map((name) => `.${name} { corner-shape: round; }`), ...own]
+}
+/** The same block, kept inside one part of the page (CSS nesting: every browser that draws the shape has it). */
+export const scopedCorners = (scope: string) => `${scope} { ${CORNERS.replace(/\/\*[\s\S]*?\*\//, '')} }`
 
 /** The same rules, kept inside one part of the page. */
 export const scoped = (results: Result[], scope: string) =>

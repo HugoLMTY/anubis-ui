@@ -113,8 +113,8 @@ export function palette(seed: Seed, mode: Mode): Palette {
 }
 
 /** The theme as an AnubisUI config file (`anubis.config.json`), light and dark. */
-export function anubisConfig(seed: Seed): string {
+export function anubisConfig(seed: Seed, squircle = false): string {
   const [light, dark] = [palette(seed, 'light'), palette(seed, 'dark')]
   const colors = Object.fromEntries(Object.keys(light).map((name) => [name, { light: light[name], dark: dark[name] }]))
-  return JSON.stringify({ extends: 'shadcn', colors }, null, 2)
+  return JSON.stringify({ ...(squircle ? { global: { corners: 'squircle' } } : {}), extends: 'shadcn', colors }, null, 2)
 }

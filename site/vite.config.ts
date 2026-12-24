@@ -14,6 +14,7 @@ export default defineConfig({
     alias: {
       // The playground runs the real rule engine in the browser. Only what reads the disk is replaced.
       '@engine/rules': here('../src/tools/mapping/mapClassIntoRule.ts'),
+      '@engine/corners': here('../src/tools/output/corners.output.ts'),
       '@tools/config.tool': here('src/engine/config.ts'),
       '@tools/logger': here('src/engine/logger.ts'),
     },

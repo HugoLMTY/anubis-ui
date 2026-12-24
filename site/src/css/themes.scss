@@ -76,7 +76,7 @@ body {
   container-type: inline-size;
   overflow: clip;
   border: 3px solid #15181a;
-  border-radius: 28px;
+  border-radius: calc(var(--k-radius) * 1.556);
   background: var(--background);
   box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.45);
 }
@@ -137,7 +137,7 @@ body {
 .k-dot {
   width: u(34);
   height: u(34);
-  border-radius: 50%;
+  border-radius: 50%; corner-shape: round;
   background: var(--chart-2);
 }
 .k-body {
@@ -220,16 +220,16 @@ body {
   &--1 {
     grid-row: span 2;
     background: var(--chart-1);
-    &::before { left: 18%; bottom: 0; width: 64%; height: 58%; border-radius: 999px 999px 0 0; background: var(--chart-3); }
-    &::after { left: 34%; top: 16%; width: 32%; aspect-ratio: 1; border-radius: 50%; background: var(--background); }
+    &::before { left: 18%; bottom: 0; width: 64%; height: 58%; border-radius: 999px 999px 0 0; corner-shape: round; background: var(--chart-3); }
+    &::after { left: 34%; top: 16%; width: 32%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--background); }
   }
   &--2 {
     background: var(--accent);
-    &::before { left: 50%; top: 50%; height: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--chart-2); transform: translate(-50%, -50%); }
+    &::before { left: 50%; top: 50%; height: 62%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--chart-2); transform: translate(-50%, -50%); }
   }
   &--3 {
     background: var(--chart-3);
-    &::before { right: -10%; top: -20%; height: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--chart-1); }
+    &::before { right: -10%; top: -20%; height: 100%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--chart-1); }
   }
 }
 .k-chart {
@@ -385,7 +385,7 @@ body {
   gap: 20px;
   padding: 22px;
   border: 1px solid var(--s-line);
-  border-radius: 24px;
+  border-radius: calc(var(--k-radius) * 1.333);
   background: var(--card);
 }
 .k-panel__name {
@@ -410,6 +410,25 @@ body {
     accent-color: var(--foreground);
   }
 }
+.k-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font: 500 15px var(--s-sans);
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--foreground);
+  }
+  small {
+    color: var(--s-dim);
+    font-size: 13px;
+  }
+}
 .k-swatches,
 .k-fonts {
   display: grid;
@@ -421,7 +440,7 @@ body {
   height: 40px;
   padding: 0;
   border: 1px solid rgb(127 127 127 / 0.4);
-  border-radius: 12px;
+  border-radius: calc(var(--k-radius) * 0.667);
   cursor: pointer;
 }
 .k-any {
@@ -433,7 +452,7 @@ body {
   svg {
     box-sizing: content-box;
     padding: 5px;
-    border-radius: 50%;
+    border-radius: 50%; corner-shape: round;
     background: var(--card);
     pointer-events: none;
   }
@@ -457,7 +476,7 @@ body {
 .k-modes button {
   min-height: 40px;
   border: 1px solid var(--s-line);
-  border-radius: 12px;
+  border-radius: calc(var(--k-radius) * 0.667);
   background: transparent;
   color: var(--foreground);
   font-size: 17px;
@@ -491,7 +510,7 @@ body {
   margin-top: auto;
   padding: 0 12px;
   border: 0;
-  border-radius: 24px;
+  border-radius: calc(var(--k-radius) * 1.333);
   background: var(--foreground);
   color: var(--background);
   font: 600 14px var(--s-sans);

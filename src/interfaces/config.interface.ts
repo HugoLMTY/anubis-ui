@@ -3,7 +3,11 @@ import { IUtility } from './preset.interface';
 import { IFileConfig } from './files.interface';
 
 export interface IEnvConfig {
-    global: { silent: boolean };
+    global: {
+        silent: boolean;
+        /** "squircle" draws continuous corners where the browser can (corner-shape), "round" (default) changes nothing */
+        corners?: 'round' | 'squircle';
+    };
 
     utilities: IUtility[];
     files: IFileConfig;
