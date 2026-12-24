@@ -167,7 +167,7 @@ body.body--dark {
   height: 44px;
   padding: 0;
   border: 1px solid var(--s-line);
-  border-radius: 50%;
+  border-radius: 50%; corner-shape: round;
   background: var(--card);
   color: var(--foreground);
   cursor: pointer;
@@ -518,7 +518,7 @@ body.body--dark {
     position: relative;
     box-sizing: content-box;
     padding: 10px;
-    border-radius: 50%;
+    border-radius: 50%; corner-shape: round;
     background: var(--p-brand-deep);
     color: #ffffff;
   }
@@ -641,7 +641,7 @@ body.body--dark {
       width: 66px;
       height: 66px;
       margin: 0 -6px;
-      border-radius: 50%;
+      border-radius: 50%; corner-shape: round;
     }
     b {
       position: absolute;
@@ -688,7 +688,7 @@ body.body--dark {
     left: 0;
     width: 26px;
     height: 26px;
-    border-radius: 50%;
+    border-radius: 50%; corner-shape: round;
     transition: left 0.3s;
   }
   .on {
@@ -974,4 +974,48 @@ body.body--dark {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Continuous corners in the playground: the check, and the line that says how a project turns them on (it keeps its room and fades). */
+.p-squircle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--s-line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 15px;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--foreground);
+  }
+}
+.p-squircle__note {
+  min-height: 3.1em;
+  margin: 0;
+  color: var(--s-dim);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &--on {
+    opacity: 1;
+  }
+}
+/* The stage's own round button stays round whatever the stage is shown with. */
+.p-stage .p-round {
+  corner-shape: round;
+}
+.p-stage .p-squircle {
+  position: absolute;
+  top: 14px;
+  left: 14px;
 }

@@ -7,6 +7,7 @@ There is no 1.2.17 on npm.
 
 - Continuous corners: `"corners": "squircle"` in the `global` section adds a `@supports (corner-shape: squircle)` block to the generated stylesheet. Every element takes the squircle shape, the px variations of the radius utility grow by a third, and the round ones (`rounded-full`, `rounded-half`, `rounded-very`) stay round. Without the setting nothing changes.
 - New default utility `corner-{round|squircle}` (`corner-shape`).
+- Doc site: a *Continuous corners (squircle)* check in the theme studio (the copied config then carries `"global": { "corners": "squircle" }`) and a *Squircle* check in the playground, which shows the rules the setting adds.
 
 ## 1.5.0 (2026-12-14)
 

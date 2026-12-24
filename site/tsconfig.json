@@ -11,7 +11,7 @@
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "types": ["vite/client"],
-    "paths": { "@engine/rules": ["./src/engine/rules.d.ts"] }
+    "paths": { "@engine/rules": ["./src/engine/rules.d.ts"], "@engine/corners": ["./src/engine/corners.d.ts"] }
   },
   "include": ["src"]
 }

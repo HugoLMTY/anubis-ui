@@ -32,15 +32,26 @@
           <button v-if="object.id === 'button'" type="button" class="p-thing p-thing--button" :class="names">{{ say('Réserver', 'Book') }}</button>
           <article v-else-if="object.id === 'card'" class="p-thing p-thing--card" :class="names"><b>{{ say('Refuge du col', 'Pass hut') }}</b><br />{{ say('Douze lits, une soupe et la vue.', 'Twelve beds, a soup and the view.') }}</article>
           <span v-else class="p-thing p-thing--badge" :class="names">{{ say('Nouveau', 'New') }}</span>
+          <label class="p-squircle">
+            <input v-model="squircle" type="checkbox" />
+            <span>Squircle</span>
+          </label>
           <button type="button" class="p-round" :aria-label="dark ? say('Voir en clair', 'See it in light') : say('Voir en sombre', 'See it in dark')" @click="dark = !dark">
             <Sun v-if="dark" :size="18" aria-hidden="true" /><Moon v-else :size="18" aria-hidden="true" />
           </button>
         </div>
 
         <div class="p-out" role="region" tabindex="0" :aria-label="say('CSS généré', 'Generated CSS')">
-          <TransitionGroup name="p-line"><Rule v-for="r in known" :key="r.name" :rule="r.rule" /></TransitionGroup>
+          <TransitionGroup name="p-line">
+            <Rule v-for="r in known" :key="r.name" :rule="r.rule" />
+            <Rule v-for="r in corners" :key="`corner:${r}`" :rule="r" />
+          </TransitionGroup>
           <p v-if="!known.length" class="p-out__none">{{ say('Écrivez une classe, sa règle apparaîtra ici.', 'Write a class, its rule will show here.') }}</p>
         </div>
+        <p class="p-squircle__note" :class="{ 'p-squircle__note--on': squircle }">{{ say(
+          'Dans un projet : "global": { "corners": "squircle" } dans anubis.config.json. Les rayons grandissent d’un tiers, et ce qui est rond le reste.',
+          'In a project: "global": { "corners": "squircle" } in anubis.config.json. Radii grow by a third, and what is round stays round.',
+        ) }}{{ squircle && !drawn ? say(' Ce navigateur garde les coins ronds.', ' This browser keeps corners round.') : '' }}</p>
         <p class="p-unknown" role="status">{{ unknown.length ? say(`Sans règle dans AnubisUI : ${unknown.join(', ')}`, `No rule in AnubisUI: ${unknown.join(', ')}`) : '' }}</p>
       </div>
     </div>
@@ -50,7 +61,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import { Moon, Sun } from '@lucide/vue'
-import { run, scoped } from '../engine'
+import { cornerRules, run, scoped, scopedCorners } from '../engine'
 import { say, tr, type Text } from '../shell/i18n'
 import { theme } from '../shell/prefs'
 import Rule from '../shell/Rule.vue'
@@ -75,12 +86,16 @@ const CHIPS: { label: Text; classes: string[] }[] = [
 const object = shallowRef(OBJECTS[0]!)
 const text = ref(object.value.classes)
 const dark = ref(theme.value === 'dark')
+/** Continuous corners, as `"corners": "squircle"` writes them. */
+const squircle = ref(false)
+const drawn = typeof CSS !== 'undefined' && CSS.supports('corner-shape', 'squircle')
 
 const results = computed(() => run(text.value))
 const names = computed(() => results.value.map((r) => r.name))
 const known = computed(() => results.value.filter((r) => r.rule))
 const unknown = computed(() => results.value.filter((r) => !r.rule).map((r) => r.name))
-const sheet = computed(() => scoped(results.value, '.p-stage'))
+const corners = computed(() => (squircle.value ? cornerRules(known.value.map((r) => r.name)) : []))
+const sheet = computed(() => scoped(results.value, '.p-stage') + (squircle.value ? `\n${scopedCorners('.p-stage')}` : ''))
 
 function pick(thing: Thing) {
   object.value = thing

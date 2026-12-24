@@ -3,11 +3,17 @@ import { FONTS, THEMES, type Font, type ThemePreset } from './themes'
 import { palette, type Mode, type Seed } from './palette'
 
 /** The CSS variables of a theme, to set on any element: what is inside takes it. */
-export function themeStyle(seed: Seed, mode: Mode, radius: number, font: Font): Record<string, string> {
+/** Whether this browser draws continuous corners (Chrome, Edge today). */
+export const squircleDrawn = typeof CSS !== 'undefined' && CSS.supports('corner-shape', 'squircle')
+
+export function themeStyle(seed: Seed, mode: Mode, radius: number, font: Font, squircle = false): Record<string, string> {
   const colors = palette(seed, mode)
+  // As Anubis does: a continuous corner looks tighter, its radius grows by a third where it is drawn.
+  if (squircle && squircleDrawn) radius = Math.round((radius * 4) / 3)
   return {
     ...Object.fromEntries(Object.entries(colors).map(([name, value]) => [`--${name}`, value])),
     '--k-radius': `${radius}px`,
+    '--k-corner': squircle ? 'squircle' : 'round',
     '--k-font': FONTS[font],
     colorScheme: mode,
     color: 'var(--foreground)',
@@ -18,7 +24,7 @@ export function themeStyle(seed: Seed, mode: Mode, radius: number, font: Font): 
 export const preset = shallowRef<ThemePreset>(THEMES[0]!)
 /** Set once someone chooses: the tour stops, and the whole page takes the theme. */
 export const chosen = ref(false)
-export const custom = reactive({ primary: '', mode: 'light' as Mode, radius: 0, font: 'plex' as Font })
+export const custom = reactive({ primary: '', mode: 'light' as Mode, radius: 0, font: 'plex' as Font, squircle: false })
 
 /** Light or dark for every theme, once asked for. Until then, each one shows in the mode it was thought in. */
 export const mode = ref<Mode>()
@@ -47,7 +53,7 @@ export function setMode(value: Mode) {
 export const next = () => load(THEMES[(THEMES.indexOf(preset.value) + 1) % THEMES.length]!)
 
 export const seed = computed<Seed>(() => ({ ...preset.value.seed, primary: custom.primary }))
-export const style = computed(() => themeStyle(seed.value, custom.mode, custom.radius, custom.font))
+export const style = computed(() => themeStyle(seed.value, custom.mode, custom.radius, custom.font, custom.squircle))
 /** Back to the page's own colours. */
 export function reset() {
   chosen.value = false

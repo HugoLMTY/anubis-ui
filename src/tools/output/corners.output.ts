@@ -1,4 +1,4 @@
-import { IUtility } from '@interfaces/preset.interface';
+import type { IUtility } from '@interfaces/preset.interface';
 
 /** How the rounded corners of the project are drawn: quarter circles, or continuous corners (Apple's squircle) */
 export type Corners = 'round' | 'squircle';

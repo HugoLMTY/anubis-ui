@@ -35,6 +35,12 @@
           <input type="range" min="0" max="30" :value="custom.radius" @input="adjust({ radius: +($event.target as HTMLInputElement).value })" />
         </label>
 
+        <label class="k-check">
+          <input type="checkbox" :checked="custom.squircle" @change="adjust({ squircle: ($event.target as HTMLInputElement).checked })" />
+          <span>{{ fr ? 'Coins continus (squircle)' : 'Continuous corners (squircle)' }}</span>
+          <small v-if="!squircleDrawn">{{ fr ? 'Ce navigateur les garde ronds' : 'This browser keeps them round' }}</small>
+        </label>
+
         <div class="k-field">
           <span id="k-font">{{ fr ? 'Police' : 'Font' }}</span>
           <div class="k-fonts" role="group" aria-labelledby="k-font">
@@ -43,7 +49,7 @@
           </div>
         </div>
 
-        <button type="button" class="k-copy" @click="copy(anubisConfig(seed))">
+        <button type="button" class="k-copy" @click="copy(anubisConfig(seed, custom.squircle))">
           <Check v-if="copied" :size="16" aria-hidden="true" /><Copy v-else :size="16" aria-hidden="true" />
           {{ copied ? (fr ? 'Couleurs copiées' : 'Colours copied') : (fr ? 'Copier pour AnubisUI' : 'Copy for AnubisUI') }}
         </button>
@@ -70,7 +76,7 @@ import { fr, tr } from '../shell/i18n'
 import { stopped, useCopy } from '../shell/motion'
 import ThemeApp from './ThemeApp.vue'
 import { anubisConfig } from './palette'
-import { adjust, choose, chosen, custom, modeOf, next, preset, reset, seed, setMode, style, themeStyle } from './state'
+import { adjust, choose, chosen, custom, modeOf, next, preset, reset, seed, setMode, squircleDrawn, style, themeStyle } from './state'
 import { FONTS, THEMES } from './themes'
 
 const root = ref<HTMLElement>()
