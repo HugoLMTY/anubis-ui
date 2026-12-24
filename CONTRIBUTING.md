@@ -63,8 +63,11 @@ ignored by git.
 
 ## Releases
 
-There is no release workflow: the maintainer publishes to npm by hand. `npm publish` builds the package first
-(`prepublishOnly`).
+`.github/workflows/release.yml` publishes from `main`: when the `version` of `package.json` is not on npm yet, it builds
+and publishes the package (npm trusted publishing, no token stored), tags the commit `v<version>` and makes a GitHub
+release from that version's section of `CHANGELOG.md`. To release, the maintainer sets the version (`package.json` and
+`package-lock.json`), dates its section of the changelog, and merges to `main`. A version with a hyphen (`1.7.0-rc.1`)
+goes out under the dist-tag `next`.
 
 ## Reporting a bug
 
