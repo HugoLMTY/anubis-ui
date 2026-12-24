@@ -76,7 +76,7 @@ body {
   container-type: inline-size;
   overflow: clip;
   border: 3px solid #15181a;
-  border-radius: 28px;
+  border-radius: calc(var(--k-radius) * 1.556);
   background: var(--background);
   box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.45);
 }
@@ -385,7 +385,7 @@ body {
   gap: 20px;
   padding: 22px;
   border: 1px solid var(--s-line);
-  border-radius: 24px;
+  border-radius: calc(var(--k-radius) * 1.333);
   background: var(--card);
 }
 .k-panel__name {
@@ -409,11 +409,6 @@ body {
     margin: 0;
     accent-color: var(--foreground);
   }
-}
-/* Continuous corners, for the small application: what Anubis writes with `"corners": "squircle"`. Round shapes say `corner-shape: round`. */
-:where(.k-app),
-:where(.k-app) :where(*, *::before, *::after) {
-  corner-shape: var(--k-corner, round);
 }
 .k-check {
   display: flex;
@@ -445,7 +440,7 @@ body {
   height: 40px;
   padding: 0;
   border: 1px solid rgb(127 127 127 / 0.4);
-  border-radius: 12px;
+  border-radius: calc(var(--k-radius) * 0.667);
   cursor: pointer;
 }
 .k-any {
@@ -481,7 +476,7 @@ body {
 .k-modes button {
   min-height: 40px;
   border: 1px solid var(--s-line);
-  border-radius: 12px;
+  border-radius: calc(var(--k-radius) * 0.667);
   background: transparent;
   color: var(--foreground);
   font-size: 17px;
@@ -515,7 +510,7 @@ body {
   margin-top: auto;
   padding: 0 12px;
   border: 0;
-  border-radius: 24px;
+  border-radius: calc(var(--k-radius) * 1.333);
   background: var(--foreground);
   color: var(--background);
   font: 600 14px var(--s-sans);
