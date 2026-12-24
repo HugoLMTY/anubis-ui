@@ -101,6 +101,14 @@
     }
   },
   {
+    "prefix": "corner",
+    "declaration": "corner-shape: ${value}",
+    "variations": {
+      "round": "round",
+      "squircle": "squircle"
+    }
+  },
+  {
     "prefix": "border",
     "declaration": "border-style: ${value}",
     "variations": {

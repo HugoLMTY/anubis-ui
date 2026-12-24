@@ -397,6 +397,30 @@ Add a `force` array to your `anubis.config.json`:
 }
 ```
 
+### Corners (continuous corners)
+By default corners are quarter circles. Set `corners` to `"squircle"` in the `global` section to draw them as continuous
+corners, the way Apple does: the curve eases into the sides instead of starting abruptly.
+
+```json
+{
+  "global": { "corners": "squircle" }
+}
+```
+
+The generated stylesheet then ends with one `@supports (corner-shape: squircle)` block, so a browser that cannot draw the
+shape (Safari, Firefox today) keeps round corners with the radii you configured. Where it can:
+
+- every element takes `corner-shape: squircle` (it only shows where there is a `border-radius`);
+- a continuous corner looks tighter than a quarter circle of the same radius, so the px variations of the radius utility grow
+  by a third (`rounded-lg`: 12px becomes 16px): the classes, and the `--rounded-*` variables when the utility exports them
+  (a class with a state, `hover:rounded-lg`, only follows through the variable);
+- what is round stays round: the variations that draw a circle or a pill (`rounded-full`, `rounded-half`, `rounded-very`: a
+  percentage, or 999px and more) keep `corner-shape: round`.
+
+In your own CSS, follow a round shape (`border-radius: 50%`, `9999px`) with `corner-shape: round;`, or use the class
+`corner-round`. `corner-squircle` asks for the continuous shape on one element without the global setting. Something drawn
+beside a corner (a resize grip, an outline) should follow the same curve: a superellipse of exponent 4.
+
 ### Extends (colour presets)
 Instead of redefining the whole `colors` section, start from a built-in preset with the top-level `extends` field. There are two presets:
 
@@ -489,6 +513,8 @@ Standalone utilities that work independently:
   - Variations: `quickest`, `quicker`, `quick`, `default`, `slow`, `slower`, `slowest`
 - `rounded` / `rounded-{variation}` - Border radius
   - Variations: `square`, `xs`, `sm`, `md`, `lg`, `xl`, `very`, `full`, `half`
+- `corner-{shape}` - Corner shape (see [Corners](#corners-continuous-corners))
+  - Variations: `round`, `squircle`
 - `border-{style}` - Border style
   - Variations: `solid`, `dashed`, `dotted`
 - `position-{type}` - CSS positioning

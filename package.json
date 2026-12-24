@@ -1,6 +1,6 @@
 {
   "name": "anubis-ui",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Write the class, the CSS follows. A Vite plugin that generates utility CSS from the class names in your code, with light and dark themes.",
   "main": "index.js",
   "keywords": [

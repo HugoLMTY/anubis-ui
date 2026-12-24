@@ -3,6 +3,11 @@
 Reconstructed from the published npm packages and the git history. Dates are the npm publication dates (UTC).
 There is no 1.2.17 on npm.
 
+## 1.6.0 (unreleased)
+
+- Continuous corners: `"corners": "squircle"` in the `global` section adds a `@supports (corner-shape: squircle)` block to the generated stylesheet. Every element takes the squircle shape, the px variations of the radius utility grow by a third, and the round ones (`rounded-full`, `rounded-half`, `rounded-very`) stay round. Without the setting nothing changes.
+- New default utility `corner-{round|squircle}` (`corner-shape`).
+
 ## 1.5.0 (2026-12-14)
 
 - `"extends": "shadcn"` starts the colours from a built-in preset; your `colors` are merged per key on top, and `null` removes a key.
