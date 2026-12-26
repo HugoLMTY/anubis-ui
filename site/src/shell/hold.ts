@@ -18,9 +18,15 @@ function snapped(px: number) {
   return Math.round(px * ratio) / ratio
 }
 
+/**
+ * The browser's own scroll anchoring is off meanwhile: it would count twice, and its scroll would be taken for the
+ * visitor's. On the body as well: on the root alone, Chrome keeps the anchor it already has.
+ */
+const roots = () => [document.documentElement, document.body]
+
 function release() {
   anchor = undefined
-  document.documentElement.style.removeProperty('overflow-anchor')
+  for (const root of roots()) root.style.removeProperty('overflow-anchor')
 }
 
 function step(now: number) {
@@ -37,12 +43,11 @@ function step(now: number) {
 
 /** Call before the change: `el` then stays where it is on screen until the page has settled. */
 export function holdInPlace(el: Element) {
+  for (const root of roots()) root.style.setProperty('overflow-anchor', 'none')
   anchor = el
   top = el.getBoundingClientRect().top
   left = scrollY
   until = performance.now() + WATCH_MS
-  // The browser's own scroll anchoring would count twice: where it exists, it picks another anchor than ours.
-  document.documentElement.style.setProperty('overflow-anchor', 'none')
   frame ||= requestAnimationFrame(step)
 }
 

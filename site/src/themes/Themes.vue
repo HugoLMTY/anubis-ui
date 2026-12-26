@@ -7,7 +7,7 @@
       : 'A museum, a school and a gym do not look alike. Here only the values change: the classes stay the same. Choose a theme, and this whole page takes it.' }}</p>
 
     <div class="k-studio">
-      <div class="k-frame" :style="style"><ThemeApp :theme="preset" :font="FONTS[custom.font]" /></div>
+      <div class="k-frame" :class="{ 'k-frame--held': held }" :style="[style, { '--k-held': `${held}px` }]"><ThemeApp :theme="preset" :font="FONTS[custom.font]" /></div>
 
       <div class="k-panel" role="group" :aria-label="fr ? 'Régler le thème' : 'Adjust the theme'">
         <p class="k-panel__name"><component :is="preset.icon" :size="20" aria-hidden="true" />{{ tr(preset.who) }}</p>
@@ -17,18 +17,7 @@
           <button type="button" :aria-pressed="custom.mode === 'dark'" @click="setMode('dark')"><Moon :size="16" aria-hidden="true" />{{ fr ? 'Sombre' : 'Dark' }}</button>
         </div>
 
-        <div class="k-field">
-          <span id="k-colour">{{ fr ? 'Couleur' : 'Colour' }}</span>
-          <div class="k-swatches" role="group" aria-labelledby="k-colour">
-            <button v-for="c in COLOURS" :key="c.hex" type="button" :style="{ background: c.hex }" :aria-label="tr(c.name)"
-              :aria-pressed="custom.primary === c.hex" @click="adjust({ primary: c.hex })" />
-            <label class="k-any" :style="{ '--any': custom.primary }">
-              <span class="s-sr">{{ fr ? 'Une autre couleur' : 'Another colour' }}</span>
-              <input type="color" :value="custom.primary" @input="adjust({ primary: ($event.target as HTMLInputElement).value })" />
-              <Pipette :size="16" aria-hidden="true" />
-            </label>
-          </div>
-        </div>
+        <Colours :fr="fr" :colours="COLOURS" @fold="hold" />
 
         <label class="k-field">
           <span>{{ fr ? 'Arrondis' : 'Corners' }}</span>
@@ -71,10 +60,11 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Check, Copy, Moon, Pipette, Sun } from '@lucide/vue'
+import { Check, Copy, Moon, Sun } from '@lucide/vue'
 import { holdControl } from '../shell/hold'
 import { fr, tr } from '../shell/i18n'
 import { stopped, useCopy } from '../shell/motion'
+import Colours from './Colours.vue'
 import ThemeApp from './ThemeApp.vue'
 import { anubisConfig } from './palette'
 import { adjust, choose, chosen, custom, modeOf, next, preset, reset, seed, setMode, squircleDrawn, style, themeStyle } from './state'
@@ -82,6 +72,15 @@ import { FONTS, THEMES } from './themes'
 
 const root = ref<HTMLElement>()
 const tiles = computed(() => THEMES.map((t) => themeStyle(t.seed, modeOf(t), t.radius, t.font)))
+/** The height the preview keeps while the wheel is open: closed, it is as tall as the panel. */
+const held = ref(0)
+let letGo = 0
+function hold(open: boolean) {
+  clearTimeout(letGo)
+  if (open) held.value ||= root.value!.querySelector<HTMLElement>('.k-frame')!.offsetHeight
+  // Once the panel is back to its height.
+  else letGo = window.setTimeout(() => (held.value = 0), 320)
+}
 const fontName = (family: string) => family.split("'")[1]!.replace(' Variable', '')
 
 const COLOURS = [
@@ -99,9 +98,10 @@ const COLOURS = [
 // The tour: one theme after the other while the section is on screen, until someone chooses.
 const visible = ref(false)
 let timer = 0
-watch([visible, stopped, chosen, preset], () => {
+watch([visible, stopped, chosen, preset, held], () => {
   clearTimeout(timer)
-  if (visible.value && !stopped.value && !chosen.value) timer = window.setTimeout(next, 2200)
+  // Not under someone who has the wheel open: its handles would move by themselves.
+  if (visible.value && !stopped.value && !chosen.value && !held.value) timer = window.setTimeout(next, 2200)
 })
 
 let seen: IntersectionObserver | undefined
@@ -119,6 +119,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   clearTimeout(timer)
+  clearTimeout(letGo)
   seen?.disconnect()
   near?.disconnect()
 })
