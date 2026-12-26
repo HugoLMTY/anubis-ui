@@ -1,6 +1,6 @@
 <!-- One small application, two dozen themes, and a few settings to make another. -->
 <template>
-  <section id="themes" ref="root" class="p-themes" tabindex="-1">
+  <section id="themes" ref="root" class="p-themes" tabindex="-1" @click.capture="holdControl" @input.capture="holdControl">
     <h2>{{ fr ? 'Le client préfère finalement le vert' : 'The client now prefers green' }}</h2>
     <p>{{ fr
       ? 'Un musée, une école et une salle de sport n’ont pas le même visage. Ici, seules les valeurs changent : les classes, elles, restent les mêmes. Choisissez un thème, et toute cette page le prend.'
@@ -72,6 +72,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Check, Copy, Moon, Pipette, Sun } from '@lucide/vue'
+import { holdControl } from '../shell/hold'
 import { fr, tr } from '../shell/i18n'
 import { stopped, useCopy } from '../shell/motion'
 import ThemeApp from './ThemeApp.vue'

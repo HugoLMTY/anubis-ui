@@ -2,6 +2,7 @@
 // `anubis.config.json`.
 body {
   --s-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  // A theme of the studio changes it: what uses it sets its own line height, to be as tall with any font.
   --s-title: var(--k-font, 'Sora Variable'), var(--s-sans);
   --s-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --s-line: var(--border);
@@ -111,7 +112,7 @@ body.body--dark {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 650 19px var(--s-title);
+  font: 650 19px/24px var(--s-title);
 }
 .p-langs {
   display: flex;
@@ -849,7 +850,7 @@ body.body--dark {
     display: block;
     margin-bottom: 4px;
     color: var(--foreground);
-    font: 650 18px var(--s-title);
+    font: 650 18px/22px var(--s-title);
   }
 }
 .p-page main > .p-end {
