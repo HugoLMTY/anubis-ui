@@ -1,0 +1,639 @@
+// The theme studio. `.k-app` is drawn in units of its own width: `u(n)` is n of 900 (480 on a phone).
+@function u($n) {
+  @return calc(var(--u) * #{$n});
+}
+$ease: cubic-bezier(0.3, 1.15, 0.4, 1);
+// Corners follow the theme, in proportion: a small thing takes a part of them.
+@function r($part) {
+  @return calc(var(--k-radius) * #{$part});
+}
+
+// The theme's variables are typed, so the browser can move from one value to the next. Everything drawn with them follows,
+// in step: the preview, the wall and the page.
+$colours: background, foreground, card, card-foreground, popover, popover-foreground, primary, primary-foreground, secondary,
+  secondary-foreground, muted, muted-foreground, accent, accent-foreground, destructive, destructive-foreground, border, input,
+  ring, chart-1, chart-2, chart-3, chart-4, chart-5, sidebar, sidebar-foreground;
+@each $name in $colours {
+  @property --#{$name} {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: transparent;
+  }
+}
+@property --k-radius {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+$moves: --k-radius 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+@each $name in $colours {
+  $moves: $moves, --#{$name} 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.k-frame,
+body {
+  transition: $moves;
+}
+
+.p-themes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(90px, 14vh, 150px) clamp(16px, 4vw, 48px) 0;
+  text-align: center;
+
+  > p {
+    max-width: 660px;
+    margin: 20px 0 0;
+    color: var(--s-dim);
+    font-size: clamp(17px, 1.6vw, 21px);
+    text-wrap: pretty;
+  }
+  > h3 {
+    margin: 64px 0 0;
+    font-size: clamp(22px, 2.6vw, 32px);
+    letter-spacing: -0.02em;
+  }
+}
+
+.k-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1240px;
+  margin-top: 44px;
+  text-align: left;
+}
+@media (max-width: 960px) {
+  .k-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ---- the small application
+.k-frame {
+  container-type: inline-size;
+  overflow: clip;
+  border: 3px solid #15181a;
+  border-radius: calc(var(--k-radius) * 1.556);
+  background: var(--background);
+  box-shadow: 0 30px 70px -30px rgb(0 0 0 / 0.45);
+}
+.body--dark .k-frame {
+  border-color: #3a4348;
+}
+.k-app {
+  --u: calc(100cqw / 900);
+  display: flex;
+  flex-direction: column;
+  min-height: max(100%, u(560));
+  font-size: u(17);
+  line-height: 1.3;
+  user-select: none;
+
+  i {
+    display: block;
+  }
+}
+.k-bar {
+  display: flex;
+  align-items: center;
+  gap: u(14);
+  padding: u(16) u(26);
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  font-size: u(19);
+
+  b {
+    display: grid;
+    margin-right: auto;
+  }
+}
+.k-logo {
+  display: grid;
+  place-items: center;
+  width: u(42);
+  height: u(42);
+  border-radius: min(#{r(0.6)}, #{u(21)});
+  background: var(--primary);
+  color: var(--primary-foreground);
+
+  svg {
+    width: u(24);
+    height: u(24);
+  }
+}
+.k-tab {
+  width: u(58);
+  height: u(10);
+  border-radius: r(0.4);
+  background: var(--border);
+
+  &--on {
+    background: var(--foreground);
+  }
+}
+.k-dot {
+  width: u(34);
+  height: u(34);
+  border-radius: 50%; corner-shape: round;
+  background: var(--chart-2);
+}
+.k-body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) u(250);
+  gap: u(30);
+  padding: u(30) u(26);
+}
+.k-main {
+  display: flex;
+  flex-direction: column;
+  gap: u(22);
+  min-width: 0;
+
+  .p-page & h3 {
+    margin: 0;
+    font-family: inherit;
+    font-size: u(36);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    display: grid;
+  }
+}
+.k-foot {
+  display: flex;
+  gap: u(12);
+  margin-top: auto;
+}
+.k-button {
+  padding: u(14) u(26);
+  border: u(2) solid var(--primary);
+  border-radius: r(1);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+
+  // As wide for every theme: nothing around it moves.
+  &:first-child {
+    width: u(270);
+  }
+  .k-fade {
+    justify-items: center;
+  }
+  &--quiet {
+    display: grid;
+    align-items: center;
+    border-color: var(--border);
+    background: transparent;
+  }
+  &--quiet i {
+    width: u(56);
+    height: u(9);
+    border-radius: r(0.4);
+    background: var(--muted-foreground);
+  }
+}
+.k-tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  grid-template-rows: 1fr 1.15fr;
+  gap: u(12);
+  min-height: u(290);
+}
+.k-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: r(0.8);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+  }
+  &--1 {
+    grid-row: span 2;
+    background: var(--chart-1);
+    &::before { left: 18%; bottom: 0; width: 64%; height: 58%; border-radius: 999px 999px 0 0; corner-shape: round; background: var(--chart-3); }
+    &::after { left: 34%; top: 16%; width: 32%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--background); }
+  }
+  &--2 {
+    background: var(--accent);
+    &::before { left: 50%; top: 50%; height: 62%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--chart-2); transform: translate(-50%, -50%); }
+  }
+  &--3 {
+    background: var(--chart-3);
+    &::before { right: -10%; top: -20%; height: 100%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: var(--chart-1); }
+  }
+}
+.k-chart {
+  grid-column: span 2;
+  display: flex;
+  align-items: flex-end;
+  gap: u(9);
+  padding: u(16) u(18) 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: r(0.8);
+  background: var(--card);
+
+  i {
+    flex: 1;
+    height: 100%;
+    background: var(--chart-2);
+    transform-origin: bottom;
+    transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  i.on {
+    background: var(--primary);
+  }
+}
+.k-win {
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: r(1);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 u(18) u(44) u(-10) rgb(0 0 0 / 0.35);
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: u(10);
+    margin: 0;
+    padding: u(11) u(18);
+    border-bottom: 1px solid var(--border);
+    font-size: u(16);
+  }
+  p > .k-fade {
+    color: var(--muted-foreground);
+  }
+  p.on {
+    background: var(--accent);
+  }
+  p.on > .k-fade {
+    color: var(--accent-foreground);
+  }
+}
+.k-win__bar {
+  display: flex;
+  gap: u(7);
+  padding: u(14) u(18);
+  background: var(--primary);
+
+  i {
+    width: u(12);
+    height: u(12);
+    border-radius: min(#{r(1)}, 50%);
+    background: var(--primary-foreground);
+  }
+}
+.k-meter {
+  height: u(10);
+  margin: u(18) u(18) 0;
+  border-radius: r(0.4);
+  background: var(--muted);
+
+  i {
+    width: 62%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--chart-3);
+  }
+}
+.k-switches {
+  display: flex;
+  gap: u(10);
+  padding: u(18);
+
+  i {
+    position: relative;
+    width: u(46);
+    height: u(26);
+    border-radius: min(#{r(1)}, #{u(13)});
+    background: var(--input);
+  }
+  i::after {
+    content: '';
+    position: absolute;
+    inset: u(4) auto u(4) u(4);
+    width: u(18);
+    border-radius: inherit;
+    background: var(--background);
+  }
+  i.on { background: var(--primary); }
+  i.on::after { left: u(24); background: var(--primary-foreground); }
+}
+// Both words share the same place while one melts into the other.
+.k-fade {
+  display: inline-grid;
+  white-space: nowrap;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+.k-win p b {
+  display: grid;
+}
+.k-win p b .k-fade {
+  justify-items: end;
+}
+.k-logo > * {
+  grid-area: 1 / 1;
+}
+// The first is nearly gone when the second comes, so the two are never read together.
+.k-fade-leave-active {
+  transition: opacity 0.28s ease;
+}
+.k-fade-enter-active {
+  transition: opacity 0.45s ease 0.24s;
+}
+.k-fade-enter-from,
+.k-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .k-app {
+    --u: calc(100cqw / 480);
+  }
+  .k-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k-app .k-tab,
+  .k-switches {
+    display: none;
+  }
+  .k-win {
+    align-self: auto;
+    padding-bottom: u(18);
+  }
+}
+
+// ---- the settings
+.k-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid var(--s-line);
+  border-radius: calc(var(--k-radius) * 1.333);
+  background: var(--card);
+}
+.k-panel__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 650 20px/25px var(--s-title);
+}
+.k-field {
+  display: grid;
+  gap: 10px;
+
+  > span {
+    color: var(--s-dim);
+    font-size: 14px;
+  }
+  input[type='range'] {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--foreground);
+  }
+}
+.k-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font: 500 15px var(--s-sans);
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--foreground);
+  }
+  small {
+    color: var(--s-dim);
+    font-size: 13px;
+  }
+}
+.k-swatches,
+.k-fonts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.k-swatches button,
+.k-any {
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgb(127 127 127 / 0.4);
+  border-radius: calc(var(--k-radius) * 0.667);
+  cursor: pointer;
+}
+.k-any {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#e5383b, #ff8a1f, #f5fb5f, #2f9e5b, #12a5b5, #2f5de0, #7b3ff2, #e6399b, #e5383b);
+
+  svg {
+    box-sizing: content-box;
+    padding: 5px;
+    border-radius: 50%; corner-shape: round;
+    background: var(--card);
+    pointer-events: none;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  &:focus-within {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+.k-swatches [aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--foreground);
+}
+.k-fonts button,
+.k-modes button {
+  min-height: 40px;
+  border: 1px solid var(--s-line);
+  border-radius: calc(var(--k-radius) * 0.667);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 17px;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--foreground);
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+.k-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 500 15px var(--s-sans);
+  }
+}
+.k-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: calc(var(--k-radius) * 1.333);
+  background: var(--foreground);
+  color: var(--background);
+  font: 600 14px var(--s-sans);
+  cursor: pointer;
+}
+
+// ---- the wall of themes
+.k-wall {
+  display: grid;
+  // 24 themes: full rows at both widths.
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 1240px;
+  margin-top: 28px;
+}
+.k-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 148px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: r(1);
+  background: var(--background);
+  text-align: left;
+  cursor: pointer;
+  transition: $moves, transform 0.3s $ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--k-page), 0 0 0 6px var(--k-mark);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--k-mark);
+    outline-offset: 8px;
+  }
+  b {
+    font-size: 19px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  i {
+    display: block;
+  }
+}
+// A tile sets its own theme: the mark around the chosen one takes the page's.
+body {
+  --k-page: #fbf7ee;
+  --k-mark: #161a2e;
+}
+body.body--dark {
+  --k-page: #0b0e1b;
+  --k-mark: #eeeeef;
+}
+.k-tile__top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    margin-right: auto;
+  }
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: min(#{r(1)}, 50%);
+    background: var(--chart-1);
+  }
+  i:nth-of-type(2) { background: var(--chart-2); }
+  i:nth-of-type(3) { background: var(--chart-3); }
+}
+.k-tile__foot {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+
+  i {
+    height: 26px;
+    border-radius: r(0.7);
+  }
+  i:first-child { flex: 1.4; background: var(--primary); }
+  i:last-child { flex: 1; border: 1px solid var(--border); background: var(--card); }
+}
+@media (max-width: 1000px) {
+  .k-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  // Three rows to swipe through, rather than a very long page.
+  .k-wall {
+    grid-template: repeat(3, auto) / none;
+    grid-auto-flow: column;
+    grid-auto-columns: 158px;
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 8px 16px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 16px;
+  }
+  .k-tile {
+    min-height: 124px;
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-frame,
+  .k-app *,
+  body,
+  .k-tile {
+    animation: none;
+    transition: none;
+  }
+}
+
+.k-reset {
+  margin-top: 28px;
+
+  &:disabled {
+    visibility: hidden;
+  }
+}

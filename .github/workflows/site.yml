@@ -1,0 +1,56 @@
+# Builds the public page (site/) on every pull request that touches it, and puts it on GitHub Pages from main:
+# https://hugolmty.github.io/anubis-ui/
+# Needs Settings > Pages > Source: "GitHub Actions". Nothing is put online while the repository is private (Pages needs a
+# public one on a free plan): once it is public, run it by hand from the Actions tab.
+name: Site
+
+on:
+  pull_request:
+    paths: ['site/**', 'src/**', 'package-lock.json', '.github/workflows/site.yml']
+  push:
+    branches: [main]
+    paths: ['site/**', 'src/**', 'package-lock.json', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      # The page uses the plugin of this repository: its install builds it.
+      - run: npm ci
+      - run: npm ci
+        working-directory: site
+      - run: npm run typecheck
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    concurrency: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

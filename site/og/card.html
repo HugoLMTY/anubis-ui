@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- The link preview card, 1200 × 630: the site’s name, what it is, its address.
+     `npm run og` renders it to public/og.png and fills in the address from .env.
+     Name, line and address stay in the middle 630 px: some apps crop to a square. The sides are only decoration. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face { font-family: 'Sora'; font-weight: 100 800; src: url('../node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Plex Sans'; font-weight: 100 700; src: url('../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Plex Mono'; font-weight: 500; src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+      main { position: absolute; inset: 60px 285px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .mark { width: 104px; height: 104px; }
+      h1 { margin-top: 28px; font: 700 112px / 1.1 'Sora', sans-serif; letter-spacing: -0.04em; white-space: nowrap; }
+      p { margin-top: 18px; max-width: 610px; font: 400 44px / 1.3 'Plex Sans', sans-serif; text-wrap: balance; }
+      .address { margin-top: 40px; font: 500 28px / 1.3 'Plex Mono', monospace; white-space: nowrap; }
+      .side { position: absolute; top: 60px; width: 210px; height: 510px; }
+      .side--left { left: 60px; }
+      .side--right { right: 60px; }
+      /* The page in dark (anubis.config.json): navy ground, warm violet, and the night of its code panels. */
+      body { background: #0b0e1b; color: #eeeeef; }
+      /* The page's dot grid (src/css/ground.scss), and a flat panel that keeps it off the text. */
+      body::before { position: absolute; inset: 0; content: ''; background-image: radial-gradient(circle, rgb(238 238 239 / 0.12) 0.75px, transparent 1.25px); background-size: 28px 28px; }
+      main { border-radius: 32px; background: #0b0e1b; }
+      p { color: #a9afc8; }
+      .address { color: #c98cef; }
+      /* The page's mark: the favicon's jackal on the light tile it wears in dark. */
+      .mark rect { fill: #eeeeef; }
+      .side--left { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; }
+      .chip { padding: 12px 14px; border: 2px solid #2b3150; border-radius: 14px; background: #12162a; color: #c98cef; font: 500 28px / 1.2 'Plex Mono', monospace; white-space: nowrap; }
+      .chip:nth-child(2) { margin-left: 24px; }
+      .result { position: absolute; top: 150px; left: 18px; width: 176px; height: 210px; border: 4px solid #c98cef; border-radius: 32px; background: #34243f; transform: rotate(6deg); }
+      .side--right svg { position: absolute; top: 34px; left: 34px; }
+      .result i { position: absolute; left: 34px; bottom: 58px; width: 100px; height: 14px; border-radius: 7px; background: #eeeeef; }
+      .result i + i { bottom: 30px; width: 68px; background: #a9afc8; }
+    </style>
+  </head>
+  <body>
+    <!-- Classes on the left, the card that wears them on the right. -->
+    <div class="side side--left">
+      <span class="chip">bg-accent</span>
+      <span class="chip">rounded-xl</span>
+      <span class="chip">size-2xl</span>
+    </div>
+    <div class="side side--right">
+      <div class="result">
+        <!-- Lucide "mountain". -->
+        <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#eeeeef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>
+        <i></i><i></i>
+      </div>
+    </div>
+    <main>
+      <img class="mark" src="../public/favicon.svg" alt="" />
+      <h1>AnubisUI</h1>
+      <p>Write the class, the CSS follows.</p>
+      <div class="address" data-address></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "extends": "shadcn",
+  "files": {
+    "targets": [
+      "src/**/*.vue"
+    ],
+    "ignore": []
+  },
+  "colors": {
+    "background": { "light": "#fbf7ee", "dark": "#0b0e1b" },
+    "foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "card": { "light": "#fdfcf8", "dark": "#181b28" },
+    "card-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "popover": { "light": "#fdfcf8", "dark": "#181b28" },
+    "popover-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "primary": { "light": "#9242c4", "dark": "#c98cef" },
+    "primary-foreground": { "light": "#ffffff", "dark": "#1d0b2b" },
+    "secondary": { "light": "#edeae2", "dark": "#262934" },
+    "secondary-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "muted": { "light": "#edeae2", "dark": "#262934" },
+    "muted-foreground": { "light": "#646670", "dark": "#98999e" },
+    "accent": { "light": "#f1e4fa", "dark": "#34243f" },
+    "accent-foreground": { "light": "#161a2e", "dark": "#eeeeef" },
+    "destructive": { "light": "#c62f2f", "dark": "#f1565c" },
+    "destructive-foreground": { "light": "#ffffff", "dark": "#1a0506" },
+    "border": { "light": "#dbd8d3", "dark": "#383b45" },
+    "input": { "light": "#d2cfcb", "dark": "#41444e" },
+    "ring": { "light": "#9f9fa1", "dark": "#666870" },
+    "chart-1": { "light": "#9242c4", "dark": "#c98cef" },
+    "chart-2": { "light": "#2450a8", "dark": "#4f7dd9" },
+    "chart-3": { "light": "#1c9c8c", "dark": "#1c9c8c" },
+    "chart-4": { "light": "#827d6b", "dark": "#989384" },
+    "chart-5": { "light": "#20769a", "dark": "#368db3" },
+    "sidebar": { "light": "#f4f0e8", "dark": "#161926" },
+    "sidebar-foreground": { "light": "#161a2e", "dark": "#eeeeef" }
+  },
+  "utilities": [
+    {"prefix": "bg", "declaration": "background: ${color}", "export": "all"},
+    {"prefix": "text", "declaration": "color: ${color}", "export": "all"},
+    {"prefix": "text", "declaration": "text-decoration: ${value}", "variations": {"underline": "underline", "dashed": "dashed", "dotted": "dotted"}},
+    {"prefix": "border", "declaration": "border-width: ${value} !important; border-color: ${color} !important; border-style: solid;", "overrides": ["generic-border-radius", "button-border-radius", "button-push-border-radius"], "variations": {"default": "4px", "thinest": "1px", "thiner": "2px", "thin": "3px", "thick": "6px", "thicker": "8px", "thickest": "10px", "node": "0.2rem"}},
+    {"prefix": "inner-border", "declaration": "box-shadow: inset 0px 0px 0px ${value} ${color}", "variations": {"default": "4px", "thinest": "1px", "thiner": "2px", "thin2": "3px", "thick": "6px", "thicker": "8px", "thickest": "10px", "node": "0.2rem"}},
+    {"prefix": "shadow", "declaration": "box-shadow: ${value} ${color}", "variations": {"default": "0px 0px 7px 1px", "densest": "0px 0px 3px 1px", "lower": "0px 0px 5px 1px", "dense": "0px 0px 5px 1px", "wide": "0px 0px 10px 1px", "wider": "0px 0px 15px 1px", "widest": "0px 0px 20px 1px"}},
+    {"prefix": "blur", "declaration": "backdrop-filter: blur(${value})", "variations": {"default": "3px"}},
+    {"prefix": "smooth", "declaration": "transition-duration: ${value}", "variations": {"default": "0.1s", "slowest": "0.5s", "slower": "0.3s", "slow": "0.2s", "quick": "0.07s", "quicker": "0.05s", "quickest": "0.03s"}},
+    {"prefix": "rounded", "declaration": "border-radius: ${value}", "variations": {"default": "8px", "square": "0px", "xs": "2px", "sm": "4px", "md": "8px", "lg": "12px", "xl": "16px", "very": "9999px", "full": "50%", "half": "100%"}},
+    {"prefix": "border", "declaration": "border-style: ${value}", "variations": {"solid": "solid", "dashed": "dashed", "dotted": "dotted"}},
+    {"prefix": "position", "declaration": "position: ${value}", "variations": {"relative": "relative", "absolute": "absolute"}},
+    {"prefix": "size", "declaration": "font-size: ${value} !important", "export": "variations", "variations": {"2xs": "10px", "xs": "12px", "sm": "14px", "md": "16px", "lg": "18px", "xl": "20px", "2xl": "24px", "3xl": "30px", "4xl": "36px", "5xl": "48px", "6xl": "60px", "7xl": "72px", "8xl": "96px", "9xl": "128px"}},
+    {"prefix": "weight", "declaration": "font-weight: ${value} !important", "export": "variations", "variations": {"thin": "100", "extra-light": "200", "light": "300", "normal": "400", "medium": "500", "semi-bold": "600", "bold": "700", "extra-bold": "800", "black": "900"}},
+    {"prefix": "delay", "declaration": "transition-delay: ${value}", "variations": {"default": "0.1s", "slowest": "0.5s", "slower": "0.3s", "slow": "0.2s", "quick": "0.07s", "quicker": "0.05s", "quickest": "0.03s"}},
+    {"prefix": "ease", "declaration": "transition-timing-function: ${value}", "variations": {"default": "cubic-bezier(0.22, 0.8, 0.25, 1)", "in-out": "cubic-bezier(0.65, 0, 0.35, 1)", "in": "cubic-bezier(0.4, 0, 1, 1)", "spring": "cubic-bezier(0.34, 1.4, 0.64, 1)"}},
+    {"prefix": "cursor", "declaration": "cursor: ${value}", "variations": {"default": "pointer", "grab": "grab", "help": "help", "zoom": "zoom-in", "blocked": "not-allowed"}},
+    {"prefix": "overflow", "declaration": "overflow: ${value}", "variations": {"hidden": "hidden", "scroll": "scroll"}}
+  ]
+}

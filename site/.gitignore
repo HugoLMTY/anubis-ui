@@ -1,0 +1,7 @@
+# Written by the Anubis plugin at each start.
+src/css/_anubis.scss
+src/css/anubis/
+src/css/quasar.variables.scss
+
+# The root ignores this name: here it is the page's own config.
+!anubis.config.json
