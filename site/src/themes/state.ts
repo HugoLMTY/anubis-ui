@@ -24,7 +24,11 @@ export function themeStyle(seed: Seed, mode: Mode, radius: number, font: Font, s
 export const preset = shallowRef<ThemePreset>(THEMES[0]!)
 /** Set once someone chooses: the tour stops, and the whole page takes the theme. */
 export const chosen = ref(false)
-export const custom = reactive({ primary: '', mode: 'light' as Mode, radius: 0, font: 'plex' as Font, squircle: false })
+/** The six colours a theme is mixed from, and its shape. Each can be set by hand. */
+export const custom = reactive({
+  primary: '', second: '', third: '', paper: '', ink: '', night: '',
+  mode: 'light' as Mode, radius: 0, font: 'plex' as Font, squircle: false,
+})
 
 /** Light or dark for every theme, once asked for. Until then, each one shows in the mode it was thought in. */
 export const mode = ref<Mode>()
@@ -32,7 +36,7 @@ export const modeOf = (theme: ThemePreset) => mode.value ?? theme.mode
 
 function load(theme: ThemePreset) {
   preset.value = theme
-  Object.assign(custom, { primary: theme.seed.primary, mode: modeOf(theme), radius: theme.radius, font: theme.font })
+  Object.assign(custom, { ...theme.seed, mode: modeOf(theme), radius: theme.radius, font: theme.font })
 }
 load(THEMES[0]!)
 
@@ -52,7 +56,10 @@ export function setMode(value: Mode) {
 /** The next one of the tour. */
 export const next = () => load(THEMES[(THEMES.indexOf(preset.value) + 1) % THEMES.length]!)
 
-export const seed = computed<Seed>(() => ({ ...preset.value.seed, primary: custom.primary }))
+export const seed = computed<Seed>(() => {
+  const { primary, second, third, paper, ink, night } = custom
+  return { primary, second, third, paper, ink, night }
+})
 export const style = computed(() => themeStyle(seed.value, custom.mode, custom.radius, custom.font, custom.squircle))
 /** Back to the page's own colours. */
 export function reset() {
