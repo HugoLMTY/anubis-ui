@@ -3,9 +3,9 @@
   <section class="p-origin">
     <div>
       <h2>{{ say('Et tout ça, ça vient d’où ?', 'And where does all this come from?') }}</h2>
-      <p class="p-lead">{{ say(
-        `AnubisUI doit sa structure principale à ${ETEM.name}, le design system d’${ETEM.studio.name}. Il change d’habillage d’un client à l’autre sans toucher à la structure de ses composants, et c’est cette organisation qu’AnubisUI reprend dans vos classes.`,
-        `AnubisUI owes its main structure to ${ETEM.name}, the design system of ${ETEM.studio.name}. It changes its look from one client to the next without touching the structure of its components, and that is the organisation AnubisUI brings to your classes.`,
+      <p class="p-lead">{{ say('AnubisUI doit sa structure principale à ', 'AnubisUI owes its main structure to ') }}<a :href="ETEM.href" target="_blank" rel="noopener">{{ ETEM.name }}</a>{{ say(', le design system d’', ', the design system of ') }}<a :href="ETEM.studio.href" target="_blank" rel="noopener">{{ ETEM.studio.name }}</a>{{ say(
+        '. Il change d’habillage d’un client à l’autre sans toucher à la structure de ses composants, et c’est cette organisation qu’AnubisUI reprend dans vos classes.',
+        '. It changes its look from one client to the next without touching the structure of its components, and that is the organisation AnubisUI brings to your classes.',
       ) }}</p>
     </div>
 
@@ -19,7 +19,10 @@
       <ol class="p-source__axes" :aria-label="say('Les cinq couches de variables', 'The five layers of variables')">
         <li v-for="l in LAYERS" :key="l.name"><component :is="l.icon" :size="18" aria-hidden="true" />{{ l.name }}</li>
       </ol>
-      <a class="p-cta" :href="ETEM.href" target="_blank" rel="noopener">{{ say(`Découvrir ${ETEM.name}`, `Discover ${ETEM.name}`) }}<ArrowUpRight :size="18" aria-hidden="true" /></a>
+      <div class="p-actions">
+        <a class="p-cta" :href="ETEM.href" target="_blank" rel="noopener">{{ say(`Découvrir ${ETEM.name}`, `Discover ${ETEM.name}`) }}<ArrowUpRight :size="18" aria-hidden="true" /></a>
+        <a class="p-cta p-cta--quiet" :href="ETEM.studio.href" target="_blank" rel="noopener">{{ say(`Le site d’${ETEM.studio.name}`, `${ETEM.studio.name}’s site`) }}<ArrowUpRight :size="18" aria-hidden="true" /></a>
+      </div>
     </article>
   </section>
 </template>

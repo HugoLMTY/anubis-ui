@@ -810,9 +810,11 @@ body.body--dark {
     margin: 12px 0 0;
     text-wrap: pretty;
   }
+  .p-actions {
+    margin-top: 28px;
+  }
   .p-cta {
     gap: 8px;
-    margin-top: 28px;
   }
 }
 .p-source__kind {

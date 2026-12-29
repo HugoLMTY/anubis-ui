@@ -1,5 +1,5 @@
 # AnubisUI
-> powered by [__Improba__](https://improba.fr/) · structure from [__Etëm UI__](https://www.etem.design/projets/etem-ui)
+> powered by [__Improba__](https://improba.fr/) · structure from [__Etëm UI__](https://www.etem.design/projets/etem-ui) by [__Etëm Design__](https://www.etem.design/)
 
 **[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes. · [Compared to Tailwind and UnoCSS](docs/compare.md) · [Starter on StackBlitz](https://stackblitz.com/github/HugoLMTY/anubis-ui/tree/main/examples/starter)
 
