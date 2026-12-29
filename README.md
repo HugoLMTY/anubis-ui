@@ -1,5 +1,5 @@
 # AnubisUI
-> powered by [__Improba__](https://improba.fr/) · structure from [__Etem UI__](https://www.reddit.com/r/FigmaDesign/comments/1l8nfdc/input_badge_added_still_all_parametric_variable/)
+> powered by [__Improba__](https://improba.fr/) · structure from [__Etëm UI__](https://www.etem.design/projets/etem-ui)
 
 **[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes. · [Compared to Tailwind and UnoCSS](docs/compare.md) · [Starter on StackBlitz](https://stackblitz.com/github/HugoLMTY/anubis-ui/tree/main/examples/starter)
 
@@ -711,7 +711,7 @@ Issues are welcome, for a bug, a question or an idea. And feel free to fork the 
 
 ## Credits
 
-AnubisUI owes its main structure to [__Etem UI__](https://www.reddit.com/r/FigmaDesign/comments/1l8nfdc/input_badge_added_still_all_parametric_variable/), a design system built in Figma in which every component is set along five axes (colour, size, density, device and theme) through variables and variants. AnubisUI brings that organisation to the classes you write in your code.
+AnubisUI owes its main structure to [__Etëm UI__](https://www.etem.design/projets/etem-ui), the design system of [__Etëm Design__](https://www.etem.design/). Etëm UI is a Figma design system made for several clients, built on Tailwind CSS and shadcn/ui: its variables stack in five layers (Primitives, Mode, Theme, Device, Brand), so its look changes from one client to the next without touching the structure of its components. AnubisUI brings that organisation to the classes you write in your code.
 
 This project was made possible thanks to the support and resources provided by [__Improba__](https://improba.fr/).
 <br />
