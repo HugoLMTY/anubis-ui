@@ -14,6 +14,7 @@
       <Themes />
       <Families />
       <Behaviours />
+      <Origin />
       <Start />
 
       <section class="p-end g-dots g-fade-up">
@@ -23,6 +24,7 @@
           <a class="p-cta p-cta--quiet" href="https://www.npmjs.com/package/anubis-ui" target="_blank" rel="noopener">npm</a>
         </div>
         <p>{{ say('Sous licence MIT, avec le soutien d’', 'MIT licence, with the support of ') }}<a href="https://improba.fr/" target="_blank" rel="noopener">Improba</a>.
+          {{ say('Sa structure principale vient d’', 'Its main structure comes from ') }}<a v-if="ETEM.href" :href="ETEM.href" target="_blank" rel="noopener">{{ ETEM.name }}</a><template v-else>{{ ETEM.name }}</template>.
           {{ say('AnubisUI donne leurs couleurs aux composants', 'AnubisUI gives their colours to the components of') }} <a href="https://hugolmty.github.io/mastok/" target="_blank" rel="noopener">mastok</a>{{ say(', à voir en mouvement sur la page de', ', to see in motion on the page of') }} <a href="https://hugolmty.github.io/gesture-os/" target="_blank" rel="noopener">GestureOS</a>.</p>
       </section>
     </main>
@@ -43,12 +45,14 @@ import { computed, watch } from 'vue'
 import { Moon, Pause, Play, Sun } from '@lucide/vue'
 import { say } from './shell/i18n'
 import { paused, still } from './shell/motion'
+import { ETEM } from './shell/origin'
 import { locale, setLocale, setTheme, theme } from './shell/prefs'
 import Mark from './shell/Mark.vue'
 import Behaviours from './sections/Behaviours.vue'
 import Families from './sections/Families.vue'
 import Hero from './sections/Hero.vue'
 import Levels from './sections/Levels.vue'
+import Origin from './sections/Origin.vue'
 import Playground from './sections/Playground.vue'
 import Start from './sections/Start.vue'
 import Themes from './themes/Themes.vue'

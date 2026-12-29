@@ -786,6 +786,68 @@ body.body--dark {
   }
 }
 
+// ---- where it comes from
+.p-origin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 40px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.p-source {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--s-line);
+  border-radius: calc(var(--k-radius) * 1.333);
+  background: var(--card);
+
+  h3 {
+    margin-top: 10px;
+    font-size: clamp(34px, 3.6vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  > p {
+    margin: 12px 0 0;
+    text-wrap: pretty;
+  }
+  .p-cta {
+    gap: 8px;
+    margin-top: 28px;
+  }
+}
+.p-source__kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--s-dim);
+  font-size: 15px;
+  font-weight: 500;
+}
+.p-source__axes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--s-line);
+    border-radius: min(var(--k-radius), 20px);
+    background: var(--background);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  svg {
+    color: var(--primary);
+  }
+}
+
 // ---- start
 .p-steps {
   display: grid;
@@ -878,6 +940,7 @@ body.body--dark {
   }
 }
 @media (max-width: 820px) {
+  .p-origin,
   .p-own {
     grid-template-columns: minmax(0, 1fr);
   }
