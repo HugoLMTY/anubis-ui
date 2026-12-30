@@ -1,0 +1,49 @@
+// Grounds are flat theme colours: no colour gradient, no coloured glow. Relief comes from a grid drawn in the text
+// colour. `g-dots`: a 28 px pitch, round dots 2 px across, 14 % opacity in light and 12 % in dark, the first dot half a
+// pitch (14 px) from the edge. `g-lines`: 1 px lines every 56 px (two pitches, falling on dots), 6 % in light and 5 %
+// in dark. `g-fade-down` / `g-fade-up` let the pattern fade towards one edge, through an opacity mask only. The gradients
+// below draw the dots and lines. A block whose text colour is not `--foreground` sets `--g-ink`.
+body,
+.a-light {
+  --g-pitch: 28px;
+  --g-dot: 2px;
+  --g-dot-strength: 14%;
+  --g-line-strength: 6%;
+}
+body.body--dark,
+.a-dark {
+  --g-dot-strength: 12%;
+  --g-line-strength: 5%;
+}
+// No specificity: a block that is already placed (absolute, sticky) keeps its own position.
+:where(.g-dots, .g-lines) {
+  position: relative;
+  isolation: isolate;
+}
+.g-dots::before,
+.g-lines::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.g-dots::before {
+  --g-colour: color-mix(in srgb, var(--g-ink, var(--foreground)) var(--g-dot-strength), transparent);
+  background-image: radial-gradient(circle, var(--g-colour) calc(var(--g-dot) / 2 - 0.25px), transparent calc(var(--g-dot) / 2 + 0.25px));
+  background-size: var(--g-pitch) var(--g-pitch);
+}
+.g-lines::before {
+  --g-colour: color-mix(in srgb, var(--g-ink, var(--foreground)) var(--g-line-strength), transparent);
+  --g-half: calc(var(--g-pitch) / 2);
+  background-image:
+    linear-gradient(to right, transparent var(--g-half), var(--g-colour) var(--g-half) calc(var(--g-half) + 1px), transparent calc(var(--g-half) + 1px)),
+    linear-gradient(to bottom, transparent var(--g-half), var(--g-colour) var(--g-half) calc(var(--g-half) + 1px), transparent calc(var(--g-half) + 1px));
+  background-size: calc(var(--g-pitch) * 2) calc(var(--g-pitch) * 2);
+}
+.g-fade-down::before {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.g-fade-up::before {
+  mask-image: linear-gradient(to top, #000 55%, transparent);
+}

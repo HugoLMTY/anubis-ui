@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Write the class, the style follows. A Vite plugin that writes the CSS of your classes, with your colours in light and dark." />
+    <!-- Link previews. Crawlers need absolute addresses: VITE_SITE_URL, in .env. -->
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AnubisUI" />
+    <meta property="og:title" content="AnubisUI: write the class, the CSS follows" />
+    <meta property="og:description" content="A Vite plugin that writes the CSS of the classes used in your components, with your colours in light and dark." />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AnubisUI: write the class, the CSS follows." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AnubisUI: write the class, the CSS follows" />
+    <meta name="twitter:description" content="A Vite plugin that writes the CSS of the classes used in your components, with your colours in light and dark." />
+    <meta name="twitter:image" content="%VITE_SITE_URL%og.png" />
+    <meta name="twitter:image:alt" content="AnubisUI: write the class, the CSS follows." />
+    <meta name="theme-color" content="#fbf7ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e1b" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AnubisUI</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body class="body--light">
+    <script>
+      // Before the first paint, so a dark page never flashes white.
+      try {
+        var theme = localStorage.getItem('anubis-site.theme')
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.body.className = 'body--' + theme
+      } catch (e) {}
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

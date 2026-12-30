@@ -1,0 +1,14 @@
+{
+  "files": {
+    "targets": ["index.html"],
+    "ignore": []
+  },
+  "colors": {
+    "page": { "light": "#f2f4f8", "dark": "#10141c" },
+    "card": { "light": "#ffffff", "dark": "#1b2230" },
+    "ink": { "light": "#141a26", "dark": "#e8ecf4" },
+    "line": { "light": "#d5dbe6", "dark": "#333d52" },
+    "primary": { "light": "#2f5bd0", "dark": "#8fb4ff" },
+    "on-primary": { "light": "#ffffff", "dark": "#0a1730" }
+  }
+}

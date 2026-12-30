@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AnubisUI starter</title>
+  </head>
+  <!-- AnubisUI puts the colour variables on body.body--light and body.body--dark. -->
+  <body class="body--light bg-page text-ink">
+    <main>
+      <article class="card bg-card text-ink border-line-thinest rounded-xl shadow-line-wide">
+        <h1 class="size-2xl weight-bold">AnubisUI starter</h1>
+        <p class="size-md">
+          Every colour, radius and text size here is a class generated from
+          <code class="text-primary weight-semi-bold">anubis.config.json</code>.
+        </p>
+        <button id="theme" type="button"
+          class="bg-primary text-on-primary rounded-lg size-md weight-semi-bold smooth hover:shadow-primary-wide">
+          Switch to dark
+        </button>
+      </article>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
