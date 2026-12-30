@@ -1,5 +1,5 @@
 # AnubisUI
-> powered by [__Improba__](https://improba.fr/)
+> powered by [__Improba__](https://improba.fr/) · structure from [__Etëm UI__](https://www.etem.design/projets/etem-ui) by [__Etëm Design__](https://www.etem.design/)
 
 **[See it live](https://hugolmty.github.io/anubis-ui/)**: type classes, watch the CSS, try 24 themes. · [Compared to Tailwind and UnoCSS](docs/compare.md) · [Starter on StackBlitz](https://stackblitz.com/github/HugoLMTY/anubis-ui/tree/main/examples/starter)
 
@@ -710,6 +710,8 @@ Issues are welcome, for a bug, a question or an idea. And feel free to fork the 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) has the set-up, the commands and where things are.
 
 ## Credits
+
+AnubisUI owes its main structure to [__Etëm UI__](https://www.etem.design/projets/etem-ui), the design system of [__Etëm Design__](https://www.etem.design/). Etëm UI is a Figma design system made for several clients, built on Tailwind CSS and shadcn/ui: its variables stack in five layers (Primitives, Mode, Theme, Device, Brand), so its look changes from one client to the next without touching the structure of its components. AnubisUI brings that organisation to the classes you write in your code.
 
 This project was made possible thanks to the support and resources provided by [__Improba__](https://improba.fr/).
 <br />
